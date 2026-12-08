@@ -150,6 +150,17 @@
       "url": "https://cdc2026.ieeecss.org/outreach/women-in-control-luncheon"
     },
     {
+      "id": "tu-merl",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "13:30",
+      "title": "Sponsor Session: MERL — Control and Autonomy at MERL",
+      "location": "South Pacific 4",
+      "kind": "special",
+      "note": "From fundamental research to future technologies at Mitsubishi Electric Research Laboratories. Organized by Stefano Di Cairano, Abraham P. Vinod, Purnanand Elango, Jordan Leung and Kento Tomita.",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
+    },
+    {
       "id": "tu-coffee-pm",
       "day": "2026-12-15",
       "start": "15:15",
@@ -167,6 +178,17 @@
       "location": "Coral 3-5",
       "kind": "outreach",
       "url": "https://cdc2026.ieeecss.org/sessions/roadmap-by-future-female-influencers-in-automatic-control"
+    },
+    {
+      "id": "tu-nsf-career",
+      "day": "2026-12-15",
+      "start": "17:45",
+      "end": "19:00",
+      "title": "NSF CAREER Award Session",
+      "location": "Tapa 2",
+      "kind": "special",
+      "note": "Panel on successful academic careers. Moderators: Eyad Abed, Aranya Chakrabortty, Yih-Fang Huang, Anthony Kuh. Panelists: Xudong Chen, Boris Kramer, Na Li, Yorie Nakahira, Junjie Qin.",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
     },
     {
       "id": "tu-newcomers",
@@ -193,7 +215,30 @@
       "end": "13:30",
       "title": "NextCom / TC Networking Event",
       "location": "Rainbow Suite",
-      "kind": "outreach"
+      "kind": "outreach",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
+    },
+    {
+      "id": "we-rtx",
+      "day": "2026-12-16",
+      "start": "12:00",
+      "end": "13:30",
+      "title": "Sponsor Session: RTX — Control, Optimization and Autonomy at the RTX Technology Research Center",
+      "location": "South Pacific 4",
+      "kind": "special",
+      "note": "Collaborative autonomy, space GNC, quantum algorithms, and jobs, internships and collaborations at RTRC. Lunch provided. Organized by Konda Chevva, Milos Ilak and Amit Surana.",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
+    },
+    {
+      "id": "we-ebl",
+      "day": "2026-12-16",
+      "start": "12:00",
+      "end": "13:30",
+      "title": "Empower a Billion Lives (EBL) III Winners: AI-Driven Mini-Grids",
+      "location": "Lehua Suite",
+      "kind": "special",
+      "note": "Team Oversight (Sri Lanka), winners of the Control, Automation and Cyber-Physical Solution track at EBL 2025. Speaker: Subodha Charles. Chairs: Aranya Chakrabortty and Silvia Mastellone.",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
     },
     {
       "id": "we-coffee-pm",
@@ -203,6 +248,17 @@
       "title": "Afternoon Coffee Break",
       "location": "Coral Lounge & Palace Lounge",
       "kind": "break"
+    },
+    {
+      "id": "we-nsf-info",
+      "day": "2026-12-16",
+      "start": "15:45",
+      "end": "17:30",
+      "title": "NSF ENG/ECCS/EPCL Information Session",
+      "location": "Kahili 1-2",
+      "kind": "special",
+      "note": "NSF program directors Eyad Abed and Yih-Fang Huang on funding opportunities for control research.",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
     },
     {
       "id": "we-faculty-posters",
@@ -244,6 +300,28 @@
       "title": "Morning Coffee Break",
       "location": "Coral Lounge",
       "kind": "break"
+    },
+    {
+      "id": "th-future-control",
+      "day": "2026-12-17",
+      "start": "10:30",
+      "end": "12:00",
+      "title": "Future of Control: AI-Enabled Proofs and the Future of Control Theory",
+      "location": "South Pacific 4",
+      "kind": "special",
+      "note": "Moderator: Francesco Bullo. Panelists: Miroslav Krstić, George J. Pappas, Claire J. Tomlin, Melanie N. Zeilinger.",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
+    },
+    {
+      "id": "th-mathworks",
+      "day": "2026-12-17",
+      "start": "12:00",
+      "end": "13:30",
+      "title": "Sponsor Session: MathWorks — Rethinking Controls Education for the Age of Generative and Agentic AI",
+      "location": "Honolulu 1",
+      "kind": "special",
+      "note": "Organized by Craig Buhr and Brian Douglas.",
+      "url": "https://cdc2026.ieeecss.org/program/special-sessions"
     },
     {
       "id": "th-coffee-pm",

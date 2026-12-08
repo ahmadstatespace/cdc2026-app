@@ -367,6 +367,7 @@ const EVENT_STYLE: Record<ConferenceEvent['kind'], { icon: IconName; color: stri
   meal: { icon: 'food', color: '#D98A0B' },
   outreach: { icon: 'people', color: '#12A19C' },
   ceremony: { icon: 'trophy', color: '#D98A0B' },
+  special: { icon: 'mic', color: '#2F6FA3' },
 };
 
 export function eventStyle(kind: ConferenceEvent['kind']) {

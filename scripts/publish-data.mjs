@@ -91,8 +91,8 @@ function validateInfo(info) {
     if (!isHHMM(e.start)) problem(where, `"start" must be 24-hour HH:MM Honolulu time (got ${JSON.stringify(e.start)})`);
     if (!isHHMM(e.end)) problem(where, `"end" must be 24-hour HH:MM Honolulu time (got ${JSON.stringify(e.end)})`);
     if (isHHMM(e.start) && isHHMM(e.end) && e.end <= e.start) problem(where, '"end" must be after "start"');
-    if (!['social', 'break', 'meal', 'outreach', 'ceremony'].includes(e.kind)) {
-      problem(where, '"kind" must be one of social, break, meal, outreach, ceremony');
+    if (!['social', 'break', 'meal', 'outreach', 'ceremony', 'special'].includes(e.kind)) {
+      problem(where, '"kind" must be one of social, break, meal, outreach, ceremony, special');
     }
   });
   uniqueIds(`${w} → events`, info.events);

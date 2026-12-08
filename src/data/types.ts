@@ -63,7 +63,7 @@ export type ConferenceEvent = {
   end: string;
   title: string;
   location: string;
-  kind: 'social' | 'break' | 'meal' | 'outreach' | 'ceremony';
+  kind: 'social' | 'break' | 'meal' | 'outreach' | 'ceremony' | 'special';
   note?: string;
   url?: string;
 };
