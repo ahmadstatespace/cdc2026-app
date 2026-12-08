@@ -27,6 +27,7 @@ import { BottomTabInset, MaxContentWidth, Radius, Spacing } from '@/constants/th
 import { useTheme } from '@/hooks/use-theme';
 
 import { Illustration, type ArtName } from '../illustrations';
+import { GLASS, GlassSurface, glassStyles } from './glass';
 import { Icon, type IconName } from './icon';
 import { AppText } from './text';
 
@@ -122,7 +123,10 @@ export function Chip({
   );
 }
 
-/** Selectable pill used for filters and day pickers. */
+/**
+ * Selectable pill used for filters and day pickers. On iOS 26 it's a Liquid Glass capsule
+ * (tinted with the filter color when selected); elsewhere it keeps the solid/outlined look.
+ */
 export function Pill({
   label,
   selected,
@@ -146,18 +150,22 @@ export function Pill({
         haptic.tap();
         onPress();
       }}
-      style={({ pressed }) => [
-        styles.pill,
-        {
+      // Glass must stay fully opaque, so it only scales when pressed.
+      style={({ pressed }) => pressed && (GLASS ? styles.pressedScale : styles.pressed)}>
+      <GlassSurface
+        capsule
+        tintColor={selected ? active : undefined}
+        style={styles.pill}
+        glassStyle={glassStyles.noBorder}
+        fallbackStyle={{
           backgroundColor: selected ? active : theme.backgroundElement,
           borderColor: selected ? active : theme.border,
-        },
-        pressed && styles.pressed,
-      ]}>
-      {icon && <Icon name={icon} size={13} color={selected ? '#fff' : theme.textSecondary} weight="semibold" />}
-      <AppText variant="label" tint={selected ? '#fff' : theme.text}>
-        {label}
-      </AppText>
+        }}>
+        {icon && <Icon name={icon} size={13} color={selected ? '#fff' : theme.textSecondary} weight="semibold" />}
+        <AppText variant="label" tint={selected ? '#fff' : theme.text}>
+          {label}
+        </AppText>
+      </GlassSurface>
     </Pressable>
   );
 }
@@ -468,6 +476,7 @@ export const styles = StyleSheet.create({
     boxShadow: '0 6px 18px rgba(6, 42, 51, 0.06)',
   },
   pressed: { opacity: 0.72, transform: [{ scale: 0.985 }] },
+  pressedScale: { transform: [{ scale: 0.96 }] },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',

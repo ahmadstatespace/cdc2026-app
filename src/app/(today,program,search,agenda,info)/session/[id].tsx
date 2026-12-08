@@ -2,7 +2,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { ZoomTarget } from '@/components/peek-link';
 import { AuthorRow, PaperRow, SessionCard } from '@/components/program-items';
+import { GlassSurface } from '@/components/ui/glass';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Button, Card, Divider, EmptyState, Group, LiveDot, Screen, SectionHeader } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
@@ -49,40 +51,43 @@ export default function SessionScreen() {
     <Screen>
       <Stack.Screen options={{ title: session.code }} />
 
-      <View style={styles.hero}>
-        <LinearGradient colors={type.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-        <View style={styles.heroTop}>
-          <View style={styles.typeBadge}>
-            <AppText variant="overline" tint="#fff">
-              {plenary?.label ?? session.type}
+      {/* A session card zooms into this hero on iOS 18+. */}
+      <ZoomTarget>
+        <View style={styles.hero}>
+          <LinearGradient colors={type.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+          <View style={styles.heroTop}>
+            <GlassSurface variant="clear" scheme="dark" capsule style={styles.typeBadge} fallbackStyle={styles.typeBadgeFallback}>
+              <AppText variant="overline" tint="#fff">
+                {plenary?.label ?? session.type}
+              </AppText>
+            </GlassSurface>
+            <AppText variant="label" tint="rgba(255,255,255,0.85)">
+              {session.code}
             </AppText>
           </View>
-          <AppText variant="label" tint="rgba(255,255,255,0.85)">
-            {session.code}
+          <AppText variant="title" tint="#fff" selectable>
+            {session.title}
           </AppText>
-        </View>
-        <AppText variant="title" tint="#fff" selectable>
-          {session.title}
-        </AppText>
-        <View style={styles.facts}>
-          <Fact icon="calendar" text={formatDate(day.date, { weekday: true })} />
-          <Fact icon="clock" text={`${formatRange(session.start, session.end, prefs.use24h)} · ${durationLabel(session.start, session.end)}`} />
-          <Fact icon="pin" text={session.room} />
-        </View>
-        {live && (
-          <View style={styles.liveBox}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <LiveDot color="#fff" />
-              <AppText variant="label" tint="#fff">
-                Happening now · {Math.round(progress * 100)}%
-              </AppText>
-            </View>
-            <View style={styles.track}>
-              <View style={[styles.fill, { width: `${Math.round(progress * 100)}%` }]} />
-            </View>
+          <View style={styles.facts}>
+            <Fact icon="calendar" text={formatDate(day.date, { weekday: true })} />
+            <Fact icon="clock" text={`${formatRange(session.start, session.end, prefs.use24h)} · ${durationLabel(session.start, session.end)}`} />
+            <Fact icon="pin" text={session.room} />
           </View>
-        )}
-      </View>
+          {live && (
+            <View style={styles.liveBox}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <LiveDot color="#fff" />
+                <AppText variant="label" tint="#fff">
+                  Happening now · {Math.round(progress * 100)}%
+                </AppText>
+              </View>
+              <View style={styles.track}>
+                <View style={[styles.fill, { width: `${Math.round(progress * 100)}%` }]} />
+              </View>
+            </View>
+          )}
+        </View>
+      </ZoomTarget>
 
       <View style={styles.actions}>
         <Button
@@ -167,12 +172,12 @@ export default function SessionScreen() {
 
 function Fact({ icon, text }: { icon: IconName; text: string }) {
   return (
-    <View style={styles.fact}>
+    <GlassSurface variant="clear" scheme="dark" capsule style={styles.fact} fallbackStyle={styles.factFallback}>
       <Icon name={icon} size={13} color="#fff" />
       <AppText variant="label" tint="#fff">
         {text}
       </AppText>
-    </View>
+    </GlassSurface>
   );
 }
 
@@ -190,8 +195,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: Radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.22)',
   },
+  typeBadgeFallback: { backgroundColor: 'rgba(255,255,255,0.22)' },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   fact: {
     flexDirection: 'row',
@@ -200,8 +205,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: Radius.pill,
-    backgroundColor: 'rgba(0,0,0,0.14)',
   },
+  factFallback: { backgroundColor: 'rgba(0,0,0,0.14)' },
   liveBox: { gap: 8, marginTop: 2 },
   track: { height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.3)', overflow: 'hidden' },
   fill: { height: 5, borderRadius: 3, backgroundColor: '#fff' },

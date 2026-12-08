@@ -1,9 +1,10 @@
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { Radius, Spacing, sessionTypeStyle } from '@/constants/theme';
 import { displayName, initials } from '@/data/indexes';
+import { paperPlazaUrl, shareText } from '@/data/links';
 import { PHOTOS } from '@/data/photos';
 import { usePrefs } from '@/data/prefs';
 import { useData } from '@/data/store';
@@ -11,12 +12,51 @@ import { formatDate, formatRange, hstToEpoch } from '@/data/time';
 import type { ConferenceEvent, Paper, Session } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
 
+import { PeekLink, type PeekAction } from './peek-link';
 import { Icon, type IconName } from './ui/icon';
 import { Chip, haptic, LiveDot, StarButton, styles as ui } from './ui/primitives';
 import { AppText } from './ui/text';
 
 // Cards contain star buttons; on web a card role would nest <button>s, so only set it natively.
 const cardRole = Platform.OS === 'web' ? undefined : ('button' as const);
+
+/** Long-press menu for a session: star, go to its room, share. */
+export function useSessionActions(session: Session): PeekAction[] {
+  const router = useRouter();
+  const prefs = usePrefs();
+  const { idx, program } = useData();
+  const starred = prefs.isSessionStarred(session.id);
+  const day = idx.dayById.get(session.day);
+  return [
+    {
+      key: 'star',
+      title: starred ? 'Remove from My CDC' : 'Add to My CDC',
+      icon: starred ? 'star.slash' : 'star',
+      onPress: () => {
+        if (!starred) haptic.success();
+        prefs.toggleSession(session.id);
+      },
+    },
+    {
+      key: 'room',
+      title: 'Go to room',
+      subtitle: session.room,
+      icon: 'door.left.hand.open',
+      onPress: () => router.push({ pathname: '/room/[name]', params: { name: session.room } }),
+    },
+    {
+      key: 'share',
+      title: 'Share',
+      icon: 'square.and.arrow.up',
+      presentsSheet: true,
+      onPress: () =>
+        shareText(
+          `${session.title} (${session.code})\n${day?.name ?? ''} ${formatRange(session.start, session.end, prefs.use24h)} HST · ${session.room}\nCDC 2026, Honolulu`,
+          paperPlazaUrl(program, idx, session),
+        ),
+    },
+  ];
+}
 
 /** Session card: colored type rail, title, room, chair, live progress. */
 export function SessionCard({
@@ -33,9 +73,9 @@ export function SessionCard({
   compact?: boolean;
 }) {
   const theme = useTheme();
-  const router = useRouter();
   const { idx, program } = useData();
   const prefs = usePrefs();
+  const actions = useSessionActions(session);
   const type = sessionTypeStyle(session.type);
   const starred = prefs.isSessionStarred(session.id);
   const chair = session.people.find((p) => p.r === 'Chair' || p.r === 'Organizer');
@@ -47,15 +87,17 @@ export function SessionCard({
   const day = idx.dayById.get(session.day);
 
   return (
-    <Pressable
+    <PeekLink
+      href={{ pathname: '/session/[id]', params: { id: session.id } }}
+      actions={actions}
+      zoom
       accessibilityRole={cardRole}
       accessibilityLabel={`${type.label} session ${session.title}, ${session.room}`}
-      onPress={() => router.push({ pathname: '/session/[id]', params: { id: session.id } })}
-      style={({ pressed }) => [
+      style={[
         styles.sessionCard,
         { backgroundColor: theme.backgroundElement, borderColor: live ? `${theme.live}66` : theme.border },
-        pressed && ui.pressed,
-      ]}>
+      ]}
+      pressedStyle={ui.pressed}>
       <View style={[styles.rail, { backgroundColor: type.color }]} />
       <View style={styles.sessionBody}>
         <View style={styles.metaRow}>
@@ -98,7 +140,7 @@ export function SessionCard({
           </View>
         )}
       </View>
-    </Pressable>
+    </PeekLink>
   );
 }
 
@@ -139,11 +181,56 @@ export function PaperRow({
       ? now >= hstToEpoch(day.date, paper.start) && now < hstToEpoch(day.date, paper.end)
       : false;
 
+  const actions: PeekAction[] = [
+    {
+      key: 'star',
+      title: starred ? 'Remove from My CDC' : 'Add to My CDC',
+      icon: starred ? 'star.slash' : 'star',
+      onPress: () => {
+        if (!starred) haptic.success();
+        prefs.togglePaper(paper.id);
+      },
+    },
+  ];
+  if (session) {
+    // Rows inside a session page leave out "Go to session" (it would reopen the same page).
+    if (showSession)
+      actions.push({
+        key: 'session',
+        title: 'Go to session',
+        subtitle: session.code,
+        icon: 'rectangle.stack',
+        onPress: () => router.push({ pathname: '/session/[id]', params: { id: session.id } }),
+      });
+    actions.push(
+      {
+        key: 'room',
+        title: 'Go to room',
+        subtitle: session.room,
+        icon: 'door.left.hand.open',
+        onPress: () => router.push({ pathname: '/room/[name]', params: { name: session.room } }),
+      },
+      {
+        key: 'share',
+        title: 'Share',
+        icon: 'square.and.arrow.up',
+        presentsSheet: true,
+        onPress: () =>
+          shareText(
+            `${paper.title} (${paper.code})\n${day?.name ?? ''} ${formatRange(paper.start, paper.end, prefs.use24h)} HST · ${session.room}\nCDC 2026, Honolulu`,
+            paperPlazaUrl(program, idx, session, paper.id),
+          ),
+      },
+    );
+  }
+
   return (
-    <Pressable
+    <PeekLink
+      href={{ pathname: '/paper/[id]', params: { id: paper.id } }}
+      actions={actions}
       accessibilityRole={cardRole}
-      onPress={() => router.push({ pathname: '/paper/[id]', params: { id: paper.id } })}
-      style={({ pressed }) => [styles.paperRow, pressed && { backgroundColor: theme.backgroundSelected }]}>
+      style={styles.paperRow}
+      pressedStyle={{ backgroundColor: theme.backgroundSelected }}>
       <View style={styles.paperTime}>
         <AppText variant="label" style={{ fontVariant: ['tabular-nums'] }} tint={live ? theme.live : theme.text}>
           {showSession && day ? day.short : prefs.use24h ? paper.start : formatRange(paper.start, null, false)}
@@ -180,7 +267,7 @@ export function PaperRow({
         )}
       </View>
       <StarButton starred={starred} onToggle={() => prefs.togglePaper(paper.id)} size={19} label={paper.title} />
-    </Pressable>
+    </PeekLink>
   );
 }
 
@@ -220,18 +307,43 @@ export function Avatar({ name, size = 40, authorId }: { name: string; size?: num
 
 export function AuthorRow({ id, subtitle }: { id: string; subtitle?: string }) {
   const theme = useTheme();
-  const router = useRouter();
+  const prefs = usePrefs();
   const { idx } = useData();
   const a = idx.authors.get(id);
   if (!a) return null;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={() => {
+  const isMe = prefs.myAuthorId === id;
+  const affiliation = a.affiliations[0];
+  const actions: PeekAction[] = [
+    {
+      key: 'me',
+      title: 'This is me',
+      subtitle: 'Show my talks in My CDC',
+      icon: 'person.crop.circle.badge.checkmark',
+      isOn: isMe,
+      onPress: () => {
         haptic.tap();
-        router.push({ pathname: '/author/[id]', params: { id } });
-      }}
-      style={({ pressed }) => [styles.authorRow, pressed && { backgroundColor: theme.backgroundSelected }]}>
+        prefs.update({ myAuthorId: isMe ? null : id });
+      },
+    },
+    {
+      key: 'share',
+      title: 'Share',
+      icon: 'square.and.arrow.up',
+      presentsSheet: true,
+      onPress: () =>
+        shareText(
+          `${a.display}${affiliation ? `, ${affiliation}` : ''}\n${a.papers.length} paper${a.papers.length === 1 ? '' : 's'} at CDC 2026, Honolulu`,
+        ),
+    },
+  ];
+  return (
+    <PeekLink
+      href={{ pathname: '/author/[id]', params: { id } }}
+      actions={actions}
+      onPress={haptic.tap}
+      accessibilityRole="button"
+      style={styles.authorRow}
+      pressedStyle={{ backgroundColor: theme.backgroundSelected }}>
       <Avatar name={a.name} size={38} authorId={id} />
       <View style={{ flex: 1 }}>
         <AppText variant="callout" style={{ fontWeight: '600' }}>
@@ -245,7 +357,7 @@ export function AuthorRow({ id, subtitle }: { id: string; subtitle?: string }) {
         {a.papers.length > 0 ? `${a.papers.length} paper${a.papers.length === 1 ? '' : 's'}` : 'Chair'}
       </AppText>
       <Icon name="chevron" size={12} color={theme.textTertiary} weight="semibold" />
-    </Pressable>
+    </PeekLink>
   );
 }
 

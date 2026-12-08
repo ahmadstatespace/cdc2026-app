@@ -3,10 +3,11 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useColorScheme, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
+import { GlassSurface, glassStyles } from '@/components/ui/glass';
 import { Icon } from '@/components/ui/icon';
 import { haptic, Pill } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
-import { BottomTabInset, Radius, Spacing, sessionTypeStyle } from '@/constants/theme';
+import { BottomTabInset, Spacing, sessionTypeStyle } from '@/constants/theme';
 import { usePrefs } from '@/data/prefs';
 import { useData } from '@/data/store';
 import { formatTime, hstParts, minutesOf } from '@/data/time';
@@ -91,8 +92,13 @@ export default function GlanceScreen() {
               haptic.tap();
               setZoom((z) => (z ? 0 : 1));
             }}
-            style={[styles.zoom, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
-            <Icon name={zoom ? 'zoomOut' : 'zoomIn'} size={16} color={theme.tint} />
+            style={({ pressed }) => pressed && { transform: [{ scale: 0.94 }] }}>
+            <GlassSurface
+              style={styles.zoom}
+              glassStyle={glassStyles.noBorder}
+              fallbackStyle={{ backgroundColor: theme.backgroundElement, borderColor: theme.border }}>
+              <Icon name={zoom ? 'zoomOut' : 'zoomIn'} size={16} color={theme.tint} />
+            </GlassSurface>
           </Pressable>
         </ScrollView>
       </View>
@@ -224,7 +230,7 @@ const styles = StyleSheet.create({
   zoom: {
     width: 38,
     height: 34,
-    borderRadius: Radius.pill,
+    borderRadius: 17,
     borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',

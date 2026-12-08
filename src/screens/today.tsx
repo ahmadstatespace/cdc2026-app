@@ -5,7 +5,9 @@ import { useState } from 'react';
 import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Hero } from '@/components/hero';
-import { EventRow, SessionCard } from '@/components/program-items';
+import { PeekLink } from '@/components/peek-link';
+import { EventRow, SessionCard, useSessionActions } from '@/components/program-items';
+import { GlassSurface } from '@/components/ui/glass';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Button, Card, Chip, haptic, SectionHeader, Stagger, styles as ui } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
@@ -278,12 +280,12 @@ export default function TodayScreen() {
 
 function HeroTag({ icon, text }: { icon: IconName; text: string }) {
   return (
-    <View style={styles.heroTag}>
+    <GlassSurface variant="clear" scheme="dark" capsule style={styles.heroTag} fallbackStyle={styles.heroTagFallback}>
       <Icon name={icon} size={13} color="#fff" />
       <AppText variant="label" tint="#fff">
         {text}
       </AppText>
-    </View>
+    </GlassSurface>
   );
 }
 
@@ -370,18 +372,21 @@ function Tile({
 
 function NextCard({ session }: { session: Session }) {
   const theme = useTheme();
-  const router = useRouter();
   const t = sessionTypeStyle(session.type);
   const prefs = usePrefs();
+  const actions = useSessionActions(session);
   const starred = prefs.isSessionStarred(session.id);
   return (
-    <Pressable
-      onPress={() => router.push({ pathname: '/session/[id]', params: { id: session.id } })}
-      style={({ pressed }) => [
+    <PeekLink
+      href={{ pathname: '/session/[id]', params: { id: session.id } }}
+      actions={actions}
+      zoom
+      accessibilityLabel={`${t.label} session ${session.title}, ${session.room}`}
+      style={[
         styles.nextCard,
         { backgroundColor: theme.backgroundElement, borderColor: starred ? '#F5A52488' : theme.border },
-        pressed && ui.pressed,
-      ]}>
+      ]}
+      pressedStyle={ui.pressed}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         <Chip label={t.label} color={t.color} />
         {starred && <Icon name="starFill" size={14} color="#F5A524" />}
@@ -396,7 +401,7 @@ function NextCard({ session }: { session: Session }) {
           {session.room}
         </AppText>
       </View>
-    </Pressable>
+    </PeekLink>
   );
 }
 
@@ -431,22 +436,29 @@ function PlenaryCard({ sessionId }: { sessionId: string }) {
 }
 
 function PlenaryMini({ sessionId }: { sessionId: string }) {
-  const theme = useTheme();
-  const router = useRouter();
   const { p, s, day } = usePlenary(sessionId);
   if (!p || !s) return null;
+  return <PlenaryMiniCard plenary={p} session={s} dayName={day?.name} />;
+}
+
+type Plenary = NonNullable<ReturnType<typeof usePlenary>['p']>;
+
+// Split out so the menu hook always runs with a session in hand.
+function PlenaryMiniCard({ plenary: p, session: s, dayName }: { plenary: Plenary; session: Session; dayName?: string }) {
+  const theme = useTheme();
+  const actions = useSessionActions(s);
   return (
-    <Pressable
-      onPress={() => router.push({ pathname: '/session/[id]', params: { id: s.id } })}
-      style={({ pressed }) => [
-        styles.plenaryMini,
-        { backgroundColor: theme.backgroundElement, borderColor: theme.border },
-        pressed && ui.pressed,
-      ]}>
+    <PeekLink
+      href={{ pathname: '/session/[id]', params: { id: s.id } }}
+      actions={actions}
+      zoom
+      accessibilityLabel={`Plenary: ${p.name}, ${s.title}`}
+      style={[styles.plenaryMini, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}
+      pressedStyle={ui.pressed}>
       {p.photo && <Image source={p.photo} style={styles.plenaryMiniPhoto} contentFit="cover" transition={200} />}
       <View style={{ padding: 12, gap: 3 }}>
         <AppText variant="overline" tint={theme.tint}>
-          {day?.name} {p.label ? `· ${p.label}` : ''}
+          {dayName} {p.label ? `· ${p.label}` : ''}
         </AppText>
         <AppText variant="callout" style={{ fontWeight: '700' }}>
           {p.name}
@@ -455,7 +467,7 @@ function PlenaryMini({ sessionId }: { sessionId: string }) {
           {s.title}
         </AppText>
       </View>
-    </Pressable>
+    </PeekLink>
   );
 }
 
@@ -471,6 +483,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 6,
     borderRadius: Radius.pill,
+  },
+  heroTagFallback: {
     backgroundColor: 'rgba(255,255,255,0.14)',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255,255,255,0.25)',

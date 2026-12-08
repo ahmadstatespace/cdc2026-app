@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SkyBackdrop } from '@/components/hero';
 import { EventRow, SessionCard } from '@/components/program-items';
+import { GLASS, GlassSurface } from '@/components/ui/glass';
 import { Icon } from '@/components/ui/icon';
 import { Chip, EmptyState, haptic, LiveDot, Pill } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
@@ -121,20 +122,24 @@ export default function ProgramScreen() {
                 haptic.tap();
                 router.push({ pathname: '/glance', params: { day: dayId } });
               }}
-              style={styles.nowButton}
+              style={({ pressed }) => pressed && styles.bandPressed}
               accessibilityRole="button"
               accessibilityLabel="Program at a glance">
-              <Icon name="grid" size={13} color="#fff" />
-              <AppText variant="label" tint="#fff" maxFontSizeMultiplier={1.2}>
-                Grid
-              </AppText>
+              <GlassSurface variant="clear" scheme="dark" capsule style={styles.nowButton} fallbackStyle={styles.bandGlassFallback}>
+                <Icon name="grid" size={13} color="#fff" />
+                <AppText variant="label" tint="#fff" maxFontSizeMultiplier={1.2}>
+                  Grid
+                </AppText>
+              </GlassSurface>
             </Pressable>
             {jumpIndex >= 0 && (
-              <Pressable onPress={jumpToNow} style={styles.nowButton} accessibilityRole="button">
-                {liveIndex >= 0 ? <LiveDot color="#fff" size={7} /> : <Icon name="clock" size={13} color="#fff" />}
-                <AppText variant="label" tint="#fff" maxFontSizeMultiplier={1.2}>
-                  {liveIndex >= 0 ? 'Now' : 'Next'}
-                </AppText>
+              <Pressable onPress={jumpToNow} style={({ pressed }) => pressed && styles.bandPressed} accessibilityRole="button">
+                <GlassSurface variant="clear" scheme="dark" capsule style={styles.nowButton} fallbackStyle={styles.bandGlassFallback}>
+                  {liveIndex >= 0 ? <LiveDot color="#fff" size={7} /> : <Icon name="clock" size={13} color="#fff" />}
+                  <AppText variant="label" tint="#fff" maxFontSizeMultiplier={1.2}>
+                    {liveIndex >= 0 ? 'Now' : 'Next'}
+                  </AppText>
+                </GlassSurface>
               </Pressable>
             )}
           </Animated.View>
@@ -154,7 +159,12 @@ export default function ProgramScreen() {
                     listRef.current?.scrollToLocation({ sectionIndex: 0, itemIndex: 0, viewOffset: 200, animated: false });
                   }}
                   style={{ flex: 1 }}>
-                  <Animated.View style={[styles.dayPill, selected ? styles.dayPillOn : styles.dayPillOff, pillStyle]}>
+                  <Animated.View
+                    style={[styles.dayPill, selected ? styles.dayPillOn : GLASS ? undefined : styles.dayPillOff, pillStyle]}>
+                    {/* Unselected days sit on a clear glass layer over the sky on iOS 26. */}
+                    {GLASS && !selected && (
+                      <GlassSurface variant="clear" scheme="dark" style={[StyleSheet.absoluteFill, { borderRadius: 16 }]} />
+                    )}
                     <Animated.View style={[{ overflow: 'hidden', alignItems: 'center' }, weekdayStyle]}>
                       <AppText
                         variant="overline"
@@ -297,10 +307,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: Radius.pill,
+  },
+  bandGlassFallback: {
     backgroundColor: 'rgba(255,255,255,0.2)',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255,255,255,0.35)',
   },
+  bandPressed: { transform: [{ scale: 0.95 }] },
   days: { flexDirection: 'row', gap: 8 },
   dayPill: {
     alignItems: 'center',
