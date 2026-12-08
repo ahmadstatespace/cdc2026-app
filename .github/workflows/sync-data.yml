@@ -8,7 +8,7 @@ name: Publish live data
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *' # every 15 min, off the top of the hour (busy times can drop scheduled runs)
   workflow_dispatch:
   push:
     branches: [main]
