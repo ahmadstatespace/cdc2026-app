@@ -39,19 +39,14 @@ Last updated December 8, 2026. The conference starts December 14.
 ## Still to do
 
 ### You
-1. **Wait for Apple's approval** of your Apple Developer account (enrolled and paid December 8; usually a day or two, by email).
-2. **Start the first iOS build** once approved. In Terminal, from the `cdc2026-app` folder:
-   ```bash
-   npx eas-cli@latest build --platform ios --profile production   # asks for your Apple ID once
-   ```
-   It builds in the cloud in about 15–20 minutes. Then tell Claude, to do the TestFlight steps together (step 3).
-3. **Share on TestFlight:** run `npx eas-cli@latest submit --platform ios`. Then in App Store Connect → TestFlight, create an external group, turn on its **public link** and submit the build for Beta App Review (often about a day). Mention "independent app, not affiliated with IEEE" in the beta description. Add the public link to your website next to the web version.
-4. **Test the native polish on your iPhone** (reload Expo Go):
+1. **Wait for App Review.** Build 3 (version 1.0.0, iPhone-only, with the maps) was submitted on December 8. Apple usually answers within 48 hours by email; it releases automatically once approved. If Apple asks questions, they appear in App Store Connect → App Review.
+2. **Try build 3 from TestFlight** on your iPhone (maps, Info & Maps tab, special sessions). Expo Go is no longer needed.
+3. **Optional, for friends before approval:** in App Store Connect → TestFlight, create an external group, turn on its **public link** and submit build 3 for Beta App Review.
+4. **Test the native polish** on the TestFlight app:
    - Long-press a session card: a preview with Add to My CDC, Go to room and Share. Long-press paper and people rows too.
-   - Tap a session card on iOS 18+: it should zoom into the session header. If the top bar glitches, set `ZOOM` to `false` in `src/components/peek-link.tsx`.
+   - Tap a session card on iOS 18+: it should zoom into the session header. If the top bar glitches, set `ZOOM` to `false` in `src/components/peek-link.tsx` and send an over-the-air update.
    - On iOS 26: glass pills and chips on Program, Search, Eat & drink, At a glance, Today and session pages. Check light and dark mode, and maximum Larger Text.
    - A plain tap still opens pages, and tapping a card's star doesn't open the page.
-   - Earlier checks still open: the splash, the shrinking header, the PDF reader, notes with the keyboard and the native search bar.
 
 ### Claude
 5. ~~Finish the arXiv re-check~~ **Done December 8:** 53 new preprints, 736 papers linked, published.
