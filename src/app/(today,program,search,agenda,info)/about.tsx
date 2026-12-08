@@ -104,7 +104,9 @@ export default function AboutScreen() {
         <ListRow icon="globe" title="cdc2026.ieeecss.org" onPress={() => openWeb(info.conference.website)} last />
       </Group>
       <AppText variant="caption" color="textTertiary" style={{ textAlign: 'center' }}>
-        Program content © IEEE Control Systems Society. Built with aloha for the CDC 2026 community.
+        An independent app, not affiliated with or endorsed by IEEE or the IEEE Control Systems Society.
+        Program content © IEEE Control Systems Society; always check the official program for changes.
+        Built with aloha for the CDC 2026 community.
       </AppText>
     </Screen>
   );

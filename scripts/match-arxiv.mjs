@@ -85,6 +85,31 @@ function pickMatch(paper, entries) {
   return best;
 }
 
+// Paper ids are slot positions (e.g. thbt18_05), so a paper that moves takes a new id.
+// Re-key stored matches by title so a moved paper keeps its preprint and the slot's
+// new occupant doesn't inherit the wrong one.
+{
+  const byTitle = new Map(program.papers.map((p) => [norm(p.title), p.id]));
+  const titleOf = new Map(program.papers.map((p) => [p.id, p.title]));
+  let moved = 0;
+  let dropped = 0;
+  const stale = Object.entries(matches).filter(
+    ([id, m]) => !(titleOf.has(id) && titleSimilarity(titleOf.get(id), m.title) >= 0.88),
+  );
+  for (const [id] of stale) delete matches[id];
+  for (const [, m] of stale) {
+    const newId = [...byTitle].find(([t]) => titleSimilarity(t, m.title) >= 0.88)?.[1];
+    if (newId && !matches[newId]) {
+      matches[newId] = m;
+      moved++;
+    } else dropped++;
+  }
+  if (moved || dropped) {
+    console.log(`Re-keyed ${moved} moved papers, dropped ${dropped} stale matches.`);
+    await writeFile(outPath, JSON.stringify(matches));
+  }
+}
+
 const todo = program.papers.filter((p) => !matches[p.id] && !checked.has(p.id) && p.title.length > 12);
 console.log(`${Object.keys(matches).length} matched already; checking ${todo.length} papers (~${Math.ceil((todo.length * DELAY_MS * 1.3) / 60000)} min)`);
 

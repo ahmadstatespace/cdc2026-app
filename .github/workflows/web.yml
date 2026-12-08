@@ -1,0 +1,54 @@
+# Builds the web version of the app and publishes it at
+# https://ahmadstatespace.github.io/cdc2026-app/ (live data stays under /data, see sync-data.yml).
+# Runs when app code or assets change; data-only edits don't need a rebuild because the
+# web app downloads live data at runtime like the phones do.
+name: Publish web app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - '!assets/data/**'
+      - 'app.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/push-pages.sh'
+      - '.github/workflows/web.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-web
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # baseUrl is set only for this build so native builds are unaffected.
+      - name: Export web app under /cdc2026-app
+        run: |
+          node -e '
+            const fs = require("fs");
+            const a = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            a.expo.experiments = { ...a.expo.experiments, baseUrl: "/cdc2026-app" };
+            fs.writeFileSync("app.json", JSON.stringify(a, null, 2));
+          '
+          npx expo export --platform web --output-dir dist
+          cp dist/index.html dist/404.html # deep links like /cdc2026-app/session/tuaht1
+
+      - name: Publish to gh-pages
+        run: bash scripts/push-pages.sh web dist

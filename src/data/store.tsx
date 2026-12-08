@@ -6,7 +6,16 @@ import bundledInfo from '@/assets/data/info.json';
 import bundledProgram from '@/assets/data/program.json';
 
 import { buildIndexes, type Indexes } from './indexes';
-import { DATA_URL, fetchArxiv, fetchInfo, fetchProgram, readCache, writeCache, type ArxivMap } from './remote';
+import {
+  DATA_URL,
+  fetchArxiv,
+  fetchInfo,
+  fetchManifest,
+  fetchProgram,
+  readCache,
+  writeCache,
+  type ArxivMap,
+} from './remote';
 import type { Info, Program } from './types';
 
 type SyncState = 'idle' | 'checking' | 'updated' | 'current' | 'offline' | 'disabled';
@@ -23,7 +32,8 @@ type DataContextValue = {
 
 const DataContext = createContext<DataContextValue | null>(null);
 
-const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+// Each check fetches only the tiny version.json, so it can run often.
+const REFRESH_INTERVAL_MS = 2 * 60 * 1000;
 
 const isNewer = (a: string | undefined, b: string | undefined) => !!a && (!b || Date.parse(a) > Date.parse(b));
 
@@ -38,6 +48,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
   });
   const programRef = useRef(program);
   const infoRef = useRef(info);
+  const arxivCountRef = useRef(Object.keys(arxiv).length);
+  const arxivHashRef = useRef<string | null>(null); // unknown until the first download
   const inFlight = useRef<Promise<void> | null>(null);
 
   const applyProgram = useCallback((next: Program) => {
@@ -60,21 +72,49 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const run = (async () => {
       setSync((s) => ({ ...s, state: 'checking' }));
       try {
-        const [p, i, ax] = await Promise.all([fetchProgram(), fetchInfo(), fetchArxiv().catch(() => null)]);
-        if (ax && Object.keys(ax.arxiv).length >= Object.keys(bundledArxiv).length) {
-          setArxiv(ax.arxiv);
-          await writeCache('arxiv.json', ax.text);
-        }
+        // The manifest is a few hundred bytes; only download what it says has changed.
+        // Without one (404), check everything.
+        const m = await fetchManifest();
+        const wantProgram =
+          !m ||
+          (m.program.hash !== programRef.current.meta.hash &&
+            isNewer(m.program.generatedAt, programRef.current.meta.generatedAt));
+        const wantInfo = !m || isNewer(m.info.updatedAt, infoRef.current.updatedAt);
+        const wantArxiv = !m || m.arxiv.hash !== arxivHashRef.current;
+
+        // Each file is applied on its own, so one broken file can't hold back the others.
+        const [p, i, ax] = await Promise.allSettled([
+          wantProgram ? fetchProgram() : null,
+          wantInfo ? fetchInfo() : null,
+          wantArxiv ? fetchArxiv() : null,
+        ]);
         let changed = false;
-        if (p && isNewer(p.program.meta.generatedAt, programRef.current.meta.generatedAt) && applyProgram(p.program)) {
-          changed = true;
-          await writeCache('program.json', p.text);
+        // Accept a slightly smaller list (stale matches get pruned) but not a much older one.
+        if (ax.status === 'fulfilled' && ax.value && Object.keys(ax.value.arxiv).length >= arxivCountRef.current * 0.9) {
+          arxivCountRef.current = Object.keys(ax.value.arxiv).length;
+          if (m) arxivHashRef.current = m.arxiv.hash;
+          setArxiv(ax.value.arxiv);
+          await writeCache('arxiv.json', ax.value.text);
         }
-        if (i && applyInfo(i.info)) {
+        if (
+          p.status === 'fulfilled' &&
+          p.value &&
+          isNewer(p.value.program.meta.generatedAt, programRef.current.meta.generatedAt) &&
+          applyProgram(p.value.program)
+        ) {
           changed = true;
-          await writeCache('info.json', i.text);
+          await writeCache('program.json', p.value.text);
         }
-        setSync({ state: changed ? 'updated' : 'current', lastChecked: new Date().toISOString(), error: null });
+        if (i.status === 'fulfilled' && i.value && applyInfo(i.value.info)) {
+          changed = true;
+          await writeCache('info.json', i.value.text);
+        }
+        const failed = [p, i].find((r): r is PromiseRejectedResult => r.status === 'rejected');
+        setSync({
+          state: changed ? 'updated' : failed ? 'offline' : 'current',
+          lastChecked: new Date().toISOString(),
+          error: failed ? String(failed.reason instanceof Error ? failed.reason.message : failed.reason) : null,
+        });
       } catch (e) {
         setSync((s) => ({ ...s, state: 'offline', error: e instanceof Error ? e.message : String(e) }));
       } finally {
@@ -93,7 +133,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
         readCache<Info>('info.json'),
         readCache<ArxivMap>('arxiv.json'),
       ]);
-      if (ca && Object.keys(ca).length > Object.keys(bundledArxiv).length) setArxiv(ca);
+      if (ca && Object.keys(ca).length > Object.keys(bundledArxiv).length) {
+        arxivCountRef.current = Object.keys(ca).length;
+        setArxiv(ca);
+      }
       if (cp && isNewer(cp.meta?.generatedAt, programRef.current.meta.generatedAt)) applyProgram(cp);
       if (ci) applyInfo(ci);
       refresh();

@@ -8,7 +8,7 @@
     "scheme": "cdc2026",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "org.ieeecss.cdc2026",
+      "bundleIdentifier": "io.github.ahmadstatespace.cdc2026",
       "supportsTablet": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -22,7 +22,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "org.ieeecss.cdc2026"
+      "package": "io.github.ahmadstatespace.cdc2026"
     },
     "web": {
       "output": "single",
@@ -52,7 +52,7 @@
       "reactCompiler": true
     },
     "extra": {
-      "dataUrl": null
+      "dataUrl": "https://ahmadstatespace.github.io/cdc2026-app/data"
     }
   }
 }

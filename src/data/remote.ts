@@ -41,6 +41,26 @@ export async function writeCache(name: CacheName, json: string): Promise<void> {
   }
 }
 
+/**
+ * Tiny manifest published next to the data (`version.json`). Phones poll it often and
+ * only download the multi-megabyte program when its hash actually changed.
+ */
+export type Manifest = {
+  program: { hash: string; generatedAt: string };
+  info: { updatedAt: string };
+  arxiv: { count: number; hash: string };
+};
+
+export async function fetchManifest(): Promise<Manifest | null> {
+  if (!DATA_URL) return null;
+  const res = await fetch(`${DATA_URL}/version.json?t=${Date.now()}`, { headers: { Accept: 'application/json' } });
+  if (res.status === 404) return null; // older deployments without a manifest: fall back to full fetches
+  if (!res.ok) throw new Error(`version.json: HTTP ${res.status}`);
+  const m = (await res.json()) as Manifest;
+  if (!m?.program?.hash || !m?.info?.updatedAt) throw new Error('Malformed version.json');
+  return m;
+}
+
 async function fetchJson(name: CacheName): Promise<{ data: unknown; text: string } | null> {
   if (!DATA_URL) return null;
   const res = await fetch(`${DATA_URL}/${name}?t=${Date.now()}`, { headers: { Accept: 'application/json' } });

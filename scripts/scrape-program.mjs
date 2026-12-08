@@ -66,6 +66,26 @@ function rememberAuthor(id, name) {
   if (!authors[id]) authors[id] = { n: name };
 }
 
+/**
+ * Session code, type and room from the two session header rows.
+ *
+ * Since December 2026 PaperPlaza writes them in one cell:
+ *   <b>TuAHT1</b>&nbsp; HT Session, South Pacific 1, 10:00 - 10:30   | Add to My Program
+ * Earlier pages put the room in the first row's right cell and the type in the second's:
+ *   <b>TuAHT1</b>                                                    | South Pacific 1
+ *   The Koopman Operator in Data-Driven Control                      | HT Session
+ */
+function parseSessionHeader($, headers) {
+  const codeCell = $(headers[0]).find('td').first();
+  const code = clean(codeCell.find('b').first().text()) || clean(codeCell.find('a[name]').first().text());
+  const rest = clean(codeCell.text()).slice(code.length).replace(/^[\s,]+/, '');
+  const inline = /^(.+?),\s*(.+?)(?:,\s*\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})?$/.exec(rest);
+  if (inline) return { code, type: inline[1], room: inline[2] };
+
+  const right = (row) => clean($(row).find('td.r').text()).replace(/Add to My Program/i, '').trim();
+  return { code, type: right(headers[1]), room: right(headers[0]) };
+}
+
 function parseDay(html, day) {
   const $ = load(html);
   $('table.trk').each((_, table) => {
@@ -75,13 +95,14 @@ function parseDay(html, day) {
 
     const codeAnchor = $(headers[0]).find('a[name]').first();
     const sessionId = codeAnchor.attr('name');
+    const { code, type, room } = parseSessionHeader($, headers);
     const session = {
       id: sessionId,
-      code: clean(codeAnchor.text()),
+      code,
       day: day.id,
-      room: clean($(headers[0]).find('td.r').text()),
+      room,
       title: clean($(headers[1]).find('td').first().text()),
-      type: clean($(headers[1]).find('td.r').text()),
+      type,
       start: null,
       end: null,
       people: [], // { r: role, a: authorId, f: affiliation }
@@ -190,6 +211,12 @@ async function main() {
   const missing = sessions.filter((s) => !s.start).map((s) => s.code);
   if (missing.length) console.warn(`Sessions without a time slot: ${missing.join(', ')}`);
 
+  // If PaperPlaza changes its markup, refuse to publish garbage to every phone.
+  const problems = sanityCheck(sessions, papers);
+  if (problems.length) {
+    throw new Error(`Scraped program looks wrong, not writing it:\n  - ${problems.join('\n  - ')}`);
+  }
+
   // Content hash lets the app (and CI) skip work when nothing actually changed.
   const hash = createHash('sha1')
     .update(JSON.stringify({ sessions, papers, authors, keywords, updated }))
@@ -226,6 +253,23 @@ async function main() {
       `${Object.keys(authors).length} authors, ${Object.keys(keywords).length} keywords, ` +
       `${(json.length / 1024 / 1024).toFixed(2)} MB (source updated: ${updated})`,
   );
+}
+
+function sanityCheck(sessions, papers) {
+  const problems = [];
+  if (sessions.length < 200) problems.push(`only ${sessions.length} sessions (expected about 285)`);
+  if (papers.length < 1400) problems.push(`only ${papers.length} papers (expected about 1,670)`);
+  const bad = (field, ok) => {
+    const offenders = sessions.filter((s) => !ok(s[field])).map((s) => s.code || s.id);
+    if (offenders.length > 3) problems.push(`${offenders.length} sessions with a bad ${field} (e.g. ${offenders.slice(0, 3).join(', ')})`);
+  };
+  bad('room', (v) => v && v.length <= 40 && !/program|\d{1,2}:\d{2}/i.test(v));
+  bad('type', (v) => v && v.length <= 40 && !/program/i.test(v));
+  bad('code', (v) => /^[A-Za-z0-9]{3,12}$/.test(v ?? ''));
+  bad('start', (v) => /^\d{2}:\d{2}$/.test(v ?? ''));
+  const untitled = papers.filter((p) => !p.title).length;
+  if (untitled > 10) problems.push(`${untitled} papers without a title`);
+  return problems;
 }
 
 main().catch((err) => {

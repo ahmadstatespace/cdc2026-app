@@ -1,0 +1,75 @@
+# Publishes the live data phones download: info.json (Wi-Fi, announcements, events…),
+# the PaperPlaza program, arXiv links, and a tiny version.json manifest.
+#
+# Runs on every commit that touches assets/data/ (about a minute until it's live) and
+# every 15 minutes to pick up PaperPlaza changes. A broken info.json fails the run with a
+# plain-language explanation, and phones keep the last good version.
+name: Publish live data
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/data/**'
+      - 'scripts/scrape-program.mjs'
+      - 'scripts/publish-data.mjs'
+      - 'scripts/push-pages.sh'
+      - '.github/workflows/sync-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # publish-data.mjs dates info.json from its last commit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The scraper only needs cheerio, so skip installing the whole app.
+      # If PaperPlaza is down or changes its markup, keep going so info.json still
+      # publishes; the run is marked failed at the end.
+      - name: Scrape PaperPlaza
+        id: scrape
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/scraper" && cd "$RUNNER_TEMP/scraper"
+          npm init -y > /dev/null
+          npm install --silent cheerio@1.2.0
+          cp "$GITHUB_WORKSPACE/scripts/scrape-program.mjs" .
+          node scrape-program.mjs --out "$GITHUB_WORKSPACE/assets/data/program.json"
+
+      - name: Commit program snapshot if it changed
+        if: steps.scrape.outcome == 'success'
+        run: |
+          if ! git diff --quiet assets/data/program.json; then
+            git config user.name "cdc2026-sync"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/data/program.json
+            git commit -q -m "Sync program from PaperPlaza"
+            for attempt in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+
+      - name: Check info.json and prepare data
+        run: node scripts/publish-data.mjs --out "$RUNNER_TEMP/data"
+
+      - name: Publish to gh-pages
+        run: bash scripts/push-pages.sh data "$RUNNER_TEMP/data"
+
+      - name: Flag a failed PaperPlaza scrape
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "::error::Scraping PaperPlaza failed (see the 'Scrape PaperPlaza' step). info.json was still published; phones keep the last good program."
+          exit 1
