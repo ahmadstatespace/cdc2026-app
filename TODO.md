@@ -10,7 +10,7 @@ Last updated December 8, 2026. The conference starts December 14.
 - **Web version** at https://ahmadstatespace.github.io/cdc2026-app/ (`web.yml` rebuilds it when code changes). It has no reminders or iPhone-only polish, but works on any phone or laptop, including Android.
 - Independent branding: bundle ID `io.github.ahmadstatespace.cdc2026`, and an "independent app, not affiliated with IEEE" note in About.
 - `assets/data/info.json` is the organizer-editable content: announcements, Wi-Fi, social events, plenaries, committees, sponsors, rooms, travel tips and photo opt-outs.
-- arXiv: **683 of 1,673 papers** are matched to preprints (`scripts/match-arxiv.mjs`). A match needs a near-identical title plus a shared author surname.
+- arXiv: **736 of 1,674 papers** are matched to preprints (`scripts/match-arxiv.mjs`; 53 new on December 8). A match needs a near-identical title plus a shared author surname.
 - Faculty photos: **306** so far (198 added December 8), each from an official institutional profile that matches the person's name and affiliation, and each reviewed by eye. Sources are in `assets/data/photo-sources.json`.
 - **iOS polish:** long-press previews with menus (star, go to room or session, share, "This is me"), a zoom from session card to session page (iOS 18+), and Liquid Glass pills, chips and buttons (iOS 26). Android and web keep plain taps and the current styling. It still needs testing on an iPhone (Still to do, step 4).
 - 38 verified places to eat and drink, plus building and floor info for the rooms.
@@ -54,7 +54,7 @@ Last updated December 8, 2026. The conference starts December 14.
    - Earlier checks still open: the splash, the shrinking header, the PDF reader, notes with the keyboard and the native search bar.
 
 ### Claude
-5. **Finish the arXiv re-check** (running since December 7; about 280 of 991 papers checked, 13 new preprints so far). Then commit `assets/data/arxiv.json` so the new links go live.
+5. ~~Finish the arXiv re-check~~ **Done December 8:** 53 new preprints, 736 papers linked, published.
 6. **Make sure the automatic 15-minute PaperPlaza checks start.** GitHub hadn't started the schedule on the new repo yet as of December 8 (manual runs work). Your own `info.json` edits don't depend on it.
 7. **Continue the faculty photos** when you say "continue photos". 123 of 355 chairs and organizers still have no photo. The next round's lists are in `../photo-work/` (next to this folder, not in the repo): `round1-status.json` (178 people never searched, 105 skipped with reasons), `cands.json` (remaining candidates in priority order), `results-merged.json` and `BRIEF.md`.
    - **Blocked automated access** (may work from a browser): umich (Seiler, Bloch, Oymak, Kolmanovsky, Tzoumas, Mathieu), JHU (Maheshwari, Drgona, Fazlyab), Monash (Molloy, Ratnam), UVA (Zongli Lin, Bezzo), Buffalo, Polytechnique Montréal, PPPL, NUS, Columbia, LAAS.
