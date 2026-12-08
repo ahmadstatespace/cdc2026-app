@@ -538,5 +538,990 @@
   "name": "Thinh T. Doan",
   "page": "https://autonomy.oden.utexas.edu/profiles/thinh-doan",
   "institution": "University of Texas at Austin"
+ },
+ "60788": {
+  "name": "Melanie N. Zeilinger",
+  "page": "https://idsc.ethz.ch/research-zeilinger/people/person-detail.zeilinger.html",
+  "institution": "ETH Zurich"
+ },
+ "64400": {
+  "name": "Andreas A. Malikopoulos",
+  "page": "https://www.duffield.cornell.edu/people/andreas-malikopoulos/",
+  "institution": "Cornell University"
+ },
+ "105999": {
+  "name": "Dipankar Maity",
+  "page": "https://engineering.charlotte.edu/people/dipankar-maity/",
+  "institution": "University of North Carolina at Charlotte"
+ },
+ "73147": {
+  "name": "Alessandro Borri",
+  "page": "https://www.iasi.cnr.it/people/alessandro-borri/",
+  "institution": "CNR-IASI"
+ },
+ "139070": {
+  "name": "Jing Yu",
+  "page": "https://www.ee.washington.edu/faculty/",
+  "institution": "University of Washington"
+ },
+ "127351": {
+  "name": "Diego Deplano",
+  "page": "https://web.unica.it/unica/it/ateneo_s07_ss01_sss01.page?contentId=SHD411992",
+  "institution": "University of Cagliari"
+ },
+ "83606": {
+  "name": "Moritz Schulze Darup",
+  "page": "https://rcs.mb.tu-dortmund.de/about-us/team/",
+  "institution": "TU Dortmund University"
+ },
+ "92687": {
+  "name": "Ashish Cherukuri",
+  "page": "https://www.rug.nl/staff/a.k.cherukuri/",
+  "institution": "University of Groningen"
+ },
+ "36177": {
+  "name": "Alexander Zuyev",
+  "page": "https://www.mpi-magdeburg.mpg.de/person/42247/2316",
+  "institution": "Max Planck Institute for Dynamics of Complex Technical Systems"
+ },
+ "138752": {
+  "name": "Hossein Nick Zinat Matin",
+  "page": "https://its.berkeley.edu/node/1789",
+  "institution": "University of California, Berkeley"
+ },
+ "4914": {
+  "name": "PooGyeon Park",
+  "page": "https://spac.postech.ac.kr/spac/mem/member.do",
+  "institution": "POSTECH"
+ },
+ "43029": {
+  "name": "Sorin Olaru",
+  "page": "https://l2s.centralesupelec.fr/en/u/olaru-sorin/",
+  "institution": "CentraleSupélec"
+ },
+ "124333": {
+  "name": "Raik Suttner",
+  "page": "https://www.ic.rwth-aachen.de/go/id/bcyxxy/lidx/1",
+  "institution": "RWTH Aachen University"
+ },
+ "88229": {
+  "name": "Jorge I. Poveda",
+  "page": "https://jacobsschool.ucsd.edu/people/profile/jorge-poveda",
+  "institution": "University of California San Diego"
+ },
+ "38772": {
+  "name": "Serdar Yüksel",
+  "page": "https://www.queensu.ca/mathstat/people/faculty/profiles/yuksel",
+  "institution": "Queen's University"
+ },
+ "41473": {
+  "name": "Christian Ebenbauer",
+  "page": "https://www.ic.rwth-aachen.de/cms/ic/Der-Lehrstuhl/Team/~quaqj/Christian-Ebenbauer/?lidx=1",
+  "institution": "RWTH Aachen University"
+ },
+ "112694": {
+  "name": "Sylvia Herbert",
+  "page": "https://jacobsschool.ucsd.edu/faculty/profile?id=516",
+  "institution": "UC San Diego"
+ },
+ "134598": {
+  "name": "Alessio Moreschini",
+  "page": "https://profiles.imperial.ac.uk/a.moreschini",
+  "institution": "Imperial College London"
+ },
+ "103016": {
+  "name": "Jeremy Coulson",
+  "page": "https://robotics.wisc.edu/staff/coulson-jeremy/",
+  "institution": "University of Wisconsin-Madison"
+ },
+ "28481": {
+  "name": "Hyungbo Shim",
+  "page": "https://ece.snu.ac.kr/research-faculty/faculty/full-time?md=view&profid=p060",
+  "institution": "Seoul National University"
+ },
+ "5278": {
+  "name": "Anders Rantzer",
+  "page": "https://portal.research.lu.se/en/persons/anders-rantzer/",
+  "institution": "Lund University"
+ },
+ "144378": {
+  "name": "Purnanand Elango",
+  "page": "https://www.merl.com/people/elango",
+  "institution": "Mitsubishi Electric Research Laboratories"
+ },
+ "104101": {
+  "name": "Giacomo Como",
+  "page": "https://staff.polito.it/giacomo.como/",
+  "institution": "Politecnico di Torino"
+ },
+ "122447": {
+  "name": "SooJean Han",
+  "page": "https://ee.kaist.ac.kr/en/notices/a-new-faculty-member-professor-soojean-han-appointed-at-our-school/",
+  "institution": "KAIST"
+ },
+ "113432": {
+  "name": "Zhe Xu",
+  "page": "https://search.asu.edu/profile/2294931",
+  "institution": "Arizona State University"
+ },
+ "102943": {
+  "name": "Santiago Paternain",
+  "page": "https://faculty.rpi.edu/santiago-paternain",
+  "institution": "Rensselaer Polytechnic Institute"
+ },
+ "138713": {
+  "name": "Filippos Fotiadis",
+  "page": "https://oden.utexas.edu/people/directory/Filippos-Fotiadis/",
+  "institution": "The University of Texas at Austin"
+ },
+ "141203": {
+  "name": "Jason J. Choi",
+  "page": "https://samueli.ucla.edu/people/jason-jangho-choi/",
+  "institution": "UCLA"
+ },
+ "60234": {
+  "name": "Daniel Zelazo",
+  "page": "https://aerospace.technion.ac.il/person/zelazo-daniel/",
+  "institution": "Technion - Israel Institute of Technology"
+ },
+ "10054": {
+  "name": "Babak Hassibi",
+  "page": "https://www.ee.caltech.edu/people/hassibi",
+  "institution": "Caltech"
+ },
+ "149227": {
+  "name": "Honghao Wei",
+  "page": "https://school.eecs.wsu.edu/directory/wsu-profile/honghao.wei/",
+  "institution": "Washington State University"
+ },
+ "61400": {
+  "name": "Bahman Gharesifard",
+  "page": "https://www.queensu.ca/mathstat/people/faculty/profiles/gharesifard",
+  "institution": "Queen's University"
+ },
+ "124810": {
+  "name": "Haimin Hu",
+  "page": "https://www.cs.jhu.edu/faculty/haimin-hu/",
+  "institution": "Johns Hopkins University"
+ },
+ "85171": {
+  "name": "Jun Chen",
+  "page": "https://www.secs.oakland.edu/~junchen/",
+  "institution": "Oakland University"
+ },
+ "60955": {
+  "name": "Sebastian Trimpe",
+  "page": "https://www.dsme.rwth-aachen.de/cms/dsme/das-institut/team/~jlolt/prof-sebastian-trimpe/?lidx=1&allou=1",
+  "institution": "RWTH Aachen University"
+ },
+ "72819": {
+  "name": "Dimitra Panagou",
+  "page": "https://robotics.umich.edu/people/faculty/dimitra-panagou/",
+  "institution": "University of Michigan, Ann Arbor"
+ },
+ "141667": {
+  "name": "Chao Chen",
+  "page": "https://research.manchester.ac.uk/en/persons/chao-chen/",
+  "institution": "The University of Manchester"
+ },
+ "111966": {
+  "name": "Amr Alanwar",
+  "page": "https://www.ce.cit.tum.de/en/ce/research/professorships/hncps/",
+  "institution": "Technical University of Munich"
+ },
+ "58120": {
+  "name": "Saverio Bolognani",
+  "page": "https://bsaverio.ethz.ch/",
+  "institution": "ETH Zurich"
+ },
+ "75118": {
+  "name": "Takayuki Ishizaki",
+  "page": "https://www.cyb.sc.e.titech.ac.jp/members/ishizaki/profile.html",
+  "institution": "Institute of Science Tokyo"
+ },
+ "149718": {
+  "name": "Andrea Martin",
+  "page": "https://www.digitalfutures.kth.se/profile/andrea-martin/",
+  "institution": "KTH Royal Institute of Technology"
+ },
+ "117191": {
+  "name": "Lars Lindemann",
+  "page": "https://ee.ethz.ch/the-department/people-a-z/person-detail.MzY4OTYz.TGlzdC8zMjc5LC0xNjUwNTg5ODIw.html",
+  "institution": "ETH Zürich"
+ },
+ "42884": {
+  "name": "Antoine Girard",
+  "page": "https://l2s.centralesupelec.fr/en/u/girard-antoine/",
+  "institution": "CNRS, L2S"
+ },
+ "101799": {
+  "name": "Mamadou Diagne",
+  "page": "https://mae.ucsd.edu/people/faculty-profiles",
+  "institution": "University of California San Diego"
+ },
+ "120155": {
+  "name": "Lorenzo Zino",
+  "page": "https://www.polito.it/en/staff?p=lorenzo.zino",
+  "institution": "Politecnico di Torino"
+ },
+ "130866": {
+  "name": "Tamas G. Molnar",
+  "page": "https://engineering.csuohio.edu/mce/people",
+  "institution": "Cleveland State University"
+ },
+ "20507": {
+  "name": "Laura Menini",
+  "page": "https://didattica.uniroma2.it/docenti/home/4560-Laura-Menini",
+  "institution": "University of Rome Tor Vergata"
+ },
+ "16189": {
+  "name": "Naomi Ehrich Leonard",
+  "page": "https://naomi.princeton.edu/research-group/profile/",
+  "institution": "Princeton University"
+ },
+ "107059": {
+  "name": "Shahriar Talebi",
+  "page": "https://samueli.ucla.edu/people/shahriar-talebi/",
+  "institution": "University of California, Los Angeles"
+ },
+ "131097": {
+  "name": "Wei Xiao",
+  "page": "https://www.ntu.edu.sg/eee/eee-people/faculty-staff",
+  "institution": "Nanyang Technological University"
+ },
+ "47785": {
+  "name": "Taeyoung Lee",
+  "page": "https://mae.engineering.gwu.edu/taeyoung-lee",
+  "institution": "George Washington University"
+ },
+ "150897": {
+  "name": "Oswin So",
+  "page": "https://aeroastro.mit.edu/realm/team/",
+  "institution": "Massachusetts Institute of Technology"
+ },
+ "84992": {
+  "name": "Weiwei Hu",
+  "page": "https://www.math.uga.edu/directory/people/weiwei-hu",
+  "institution": "University of Georgia"
+ },
+ "85697": {
+  "name": "Udit Halder",
+  "page": "https://www.usf.edu/engineering/mae/people/index.aspx",
+  "institution": "University of South Florida"
+ },
+ "246436": {
+  "name": "Talitha Nauta",
+  "page": "https://portal.research.lu.se/en/persons/talitha-nauta",
+  "institution": "Lund University"
+ },
+ "126995": {
+  "name": "Filippo Fabiani",
+  "page": "https://sys.imtlucca.it/faculty",
+  "institution": "IMT School for Advanced Studies Lucca"
+ },
+ "95319": {
+  "name": "Philip N. Brown",
+  "page": "https://eas.uccs.edu/departments/computer-science/directory/faculty/philip-brown",
+  "institution": "University of Colorado Colorado Springs"
+ },
+ "29153": {
+  "name": "Hideaki Ishii",
+  "page": "https://www.keisu.t.u-tokyo.ac.jp/en/faculty/ipc",
+  "institution": "The University of Tokyo"
+ },
+ "180357": {
+  "name": "Ali Baheri",
+  "page": "https://www.rit.edu/directory/akbeme-ali-baheri",
+  "institution": "Rochester Institute of Technology"
+ },
+ "78111": {
+  "name": "Tomoki Ohsawa",
+  "page": "https://profiles.utdallas.edu/tomoki",
+  "institution": "University of Texas at Dallas"
+ },
+ "186826": {
+  "name": "Ingyu Jang",
+  "page": "https://bridgeman.pratt.duke.edu/people",
+  "institution": "Duke University"
+ },
+ "99998": {
+  "name": "Alberto Padoan",
+  "page": "https://ece.ubc.ca/alberto-padoan/",
+  "institution": "University of British Columbia"
+ },
+ "140073": {
+  "name": "Mayank Shekhar Jha",
+  "page": "https://w3.cran.univ-lorraine.fr/mayank-shekhar.jha/?q=content%2Fmayank-shekhar-jha",
+  "institution": "CRAN, University of Lorraine"
+ },
+ "111517": {
+  "name": "Di Zhao",
+  "page": "https://ra.nju.edu.cn/szll/zzjs/20250901/i335913.html",
+  "institution": "Nanjing University"
+ },
+ "71826": {
+  "name": "Daoyi Dong",
+  "page": "https://profiles.uts.edu.au/Daoyi.Dong",
+  "institution": "University of Technology Sydney"
+ },
+ "38538": {
+  "name": "Amit Sanyal",
+  "page": "https://aksanyal.expressions.syr.edu/ausl_lab/amit-sanyal/",
+  "institution": "Syracuse University"
+ },
+ "99299": {
+  "name": "Guosong Yang",
+  "page": "https://ece.rutgers.edu/guosong-yang",
+  "institution": "Rutgers University"
+ },
+ "88676": {
+  "name": "Giulia Giordano",
+  "page": "https://webapps.unitn.it/du/it/Persona/PER0222578",
+  "institution": "University of Trento"
+ },
+ "17938": {
+  "name": "Sonja Glavaski",
+  "page": "https://www.pnnl.gov/people/sonja-glavaski",
+  "institution": "Pacific Northwest National Laboratory"
+ },
+ "62138": {
+  "name": "Dejan Milutinovic",
+  "page": "https://campusdirectory.ucsc.edu/cd_detail?uid=dmilutin",
+  "institution": "University of California, Santa Cruz"
+ },
+ "189238": {
+  "name": "Julius Krebbekx",
+  "page": "https://www.tue.nl/en/research/researchers/julius-krebbekx",
+  "institution": "Eindhoven University of Technology"
+ },
+ "246018": {
+  "name": "Georg Hartl",
+  "page": "https://www.jku.at/en/institute-of-control-systems/about-us/team/georg-hartl/",
+  "institution": "Johannes Kepler University Linz"
+ },
+ "100708": {
+  "name": "Gianluca Bianchin",
+  "page": "https://sites.uclouvain.be/inma/siddarta/team.html",
+  "institution": "University of Louvain"
+ },
+ "112274": {
+  "name": "Junsoo Kim",
+  "page": "https://eie.seoultech.ac.kr/en/intro/faculty?togo=list&menu=1143&profidx=02651",
+  "institution": "Seoul National University of Science and Technology"
+ },
+ "117040": {
+  "name": "Barbara Franci",
+  "page": "https://www.polito.it/en/staff?p=barbara.franci",
+  "institution": "Politecnico di Torino"
+ },
+ "73498": {
+  "name": "Dario Piga",
+  "page": "https://leon.idsia.ch/people",
+  "institution": "IDSIA USI-SUPSI"
+ },
+ "249196": {
+  "name": "Zeyuan Feng",
+  "page": "https://aisafety.stanford.edu/pages/people.html",
+  "institution": "Stanford University"
+ },
+ "111331": {
+  "name": "Tao Liu",
+  "page": "https://www.sustech.edu.cn/zh/faculties/taoliu.html",
+  "institution": "Southern University of Science and Technology"
+ },
+ "68234": {
+  "name": "Hongwei Zhang",
+  "page": "https://sise.hitsz.edu.cn/team.jsp?PAGENUM=2&totalpage=2&urltype=tree.TreeTempUrl&wbtreeid=1208",
+  "institution": "Harbin Institute of Technology, Shenzhen"
+ },
+ "135498": {
+  "name": "Idris Kempf",
+  "page": "https://eng.ox.ac.uk/people/idris-kempf",
+  "institution": "University of Oxford"
+ },
+ "54160": {
+  "name": "Kenji Sawada",
+  "page": "https://www.cfi.eng.osaka-u.ac.jp/seeds/seeds_list_3/sawada_kenji_prof/",
+  "institution": "The University of Osaka"
+ },
+ "70519": {
+  "name": "Karl Worthmann",
+  "page": "https://www.tu-ilmenau.de/en/university/departments/department-of-mathematics-and-natural-sciences/profil/institutes-and-groups/institute-of-mathematics/profil/optimization-based-control-group/team/karl-worthmann",
+  "institution": "Technische Universität Ilmenau"
+ },
+ "48755": {
+  "name": "Raphaël M. Jungers",
+  "page": "https://perso.uclouvain.be/raphael.jungers/content/home",
+  "institution": "UCLouvain"
+ },
+ "190056": {
+  "name": "Martin Köhler",
+  "page": "https://www.tu-braunschweig.de/en/mo/team/koehler",
+  "institution": "Technische Universität Braunschweig"
+ },
+ "8336": {
+  "name": "Giuseppe C. Calafiore",
+  "page": "https://staff.polito.it/giuseppe.calafiore/Home_Page/Home.html",
+  "institution": "Politecnico di Torino"
+ },
+ "102862": {
+  "name": "Christos Verginis",
+  "page": "https://www.uu.se/en/contact-and-organisation/staff?query=N22-454",
+  "institution": "Uppsala University"
+ },
+ "134530": {
+  "name": "Alexander Davydov",
+  "page": "https://profiles.rice.edu/faculty/sasha-davydov",
+  "institution": "Rice University"
+ },
+ "144233": {
+  "name": "Thomas Chaffey",
+  "page": "https://profiles.sydney.edu.au/thomas.chaffey",
+  "institution": "University of Sydney"
+ },
+ "123450": {
+  "name": "Sarah Dean",
+  "page": "https://www.cs.cornell.edu/people/sarah-dean",
+  "institution": "Cornell University"
+ },
+ "77784": {
+  "name": "Hidenori Shingin",
+  "page": "https://ds.cc.yamaguchi-u.ac.jp/~keijoho/ja/people.html",
+  "institution": "Yamaguchi University"
+ },
+ "136048": {
+  "name": "Yassir Jedra",
+  "page": "https://profiles.imperial.ac.uk/y.jedra",
+  "institution": "Imperial College London"
+ },
+ "171063": {
+  "name": "Donggeon David Oh",
+  "page": "https://saferobotics.princeton.edu/people",
+  "institution": "Princeton University"
+ },
+ "118384": {
+  "name": "Martina Mammarella",
+  "page": "https://www.ieiit.cnr.it/it/chi-siamo/persone/card?tx_ieiitpeople_peopleplugin%5Baction%5D=show&tx_ieiitpeople_peopleplugin%5Bcontroller%5D=People&tx_ieiitpeople_peopleplugin%5BuserUid%5D=37&cHash=0c1f14f14e5635eb8fd911c2ed5baf4e",
+  "institution": "CNR-IEIIT"
+ },
+ "4192": {
+  "name": "William M. McEneaney",
+  "page": "https://mae.ucsd.edu/people/faculty-profiles",
+  "institution": "University of California San Diego"
+ },
+ "125274": {
+  "name": "Binghan He",
+  "page": "https://klesse.utsa.edu/faculty/profiles/binghan-he.html",
+  "institution": "The University of Texas at San Antonio"
+ },
+ "3386": {
+  "name": "Miroslav Krstic",
+  "page": "https://jacobsschool.ucsd.edu/people/profile/miroslav-krstic",
+  "institution": "University of California, San Diego"
+ },
+ "60655": {
+  "name": "Mauro Franceschelli",
+  "page": "https://web.unica.it/unica/page/it/mauro_franceschelli",
+  "institution": "University of Cagliari"
+ },
+ "83730": {
+  "name": "Samuel Coogan",
+  "page": "https://coogan.ece.gatech.edu/",
+  "institution": "Georgia Institute of Technology"
+ },
+ "29105": {
+  "name": "Konstantin Avrachenkov",
+  "page": "http://www-sop.inria.fr/members/Konstantin.Avratchenkov/me.html",
+  "institution": "INRIA Sophia Antipolis"
+ },
+ "9046": {
+  "name": "Maria Elena Valcher",
+  "page": "https://www.dei.unipd.it/~meme/MEV/Main.html",
+  "institution": "Universita' Di Padova"
+ },
+ "149890": {
+  "name": "Ezzat Elokda",
+  "page": "https://www.kth.se/profile/elokda",
+  "institution": "KTH Royal Institute of Technology"
+ },
+ "20698": {
+  "name": "Francesco Bullo",
+  "page": "https://www.dyns.ucsb.edu/people/faculty/francesco-bullo",
+  "institution": "University of California, Santa Barbara"
+ },
+ "88740": {
+  "name": "Michelle Chong",
+  "page": "https://research.tue.nl/en/persons/michelle-s-chong",
+  "institution": "Eindhoven University of Technology"
+ },
+ "58110": {
+  "name": "Luis Augusto Duffaut Espinosa",
+  "page": "https://www.uvm.edu/cems/ebe/profile/luis-duffaut-espinosa",
+  "institution": "University of Vermont"
+ },
+ "37603": {
+  "name": "Ian R. Manchester",
+  "page": "https://profiles.sydney.edu.au/ian.manchester",
+  "institution": "University of Sydney"
+ },
+ "4902": {
+  "name": "Thomas Parisini",
+  "page": "https://profiles.imperial.ac.uk/t.parisini",
+  "institution": "Imperial College London"
+ },
+ "97396": {
+  "name": "Matthew Hale",
+  "page": "https://ece.gatech.edu/directory/matthew-hale",
+  "institution": "Georgia Institute of Technology"
+ },
+ "22571": {
+  "name": "Peter M. Dower",
+  "page": "https://findanexpert.unimelb.edu.au/profile/10468-peter-dower",
+  "institution": "University of Melbourne"
+ },
+ "122398": {
+  "name": "Siqi Zhou",
+  "page": "https://www.sfu.ca/fas/computing/people/faculty/faculty-members/siqizhou.html",
+  "institution": "Simon Fraser University"
+ },
+ "33117": {
+  "name": "Christophe Prieur",
+  "page": "https://www.ins2i.cnrs.fr/fr/personne/christophe-prieur",
+  "institution": "CNRS / Université Grenoble Alpes"
+ },
+ "98408": {
+  "name": "Dongsheng Ding",
+  "page": "https://eecs.utk.edu/people/dongsheng-ding/",
+  "institution": "University of Tennessee, Knoxville"
+ },
+ "72286": {
+  "name": "Ji Liu",
+  "page": "https://www.stonybrook.edu/electrical/faculty/faculty-directory.html",
+  "institution": "Stony Brook University"
+ },
+ "56080": {
+  "name": "Pedro Batista",
+  "page": "https://isr.tecnico.ulisboa.pt/author/pedrotiagomartins/",
+  "institution": "Instituto Superior Técnico, University of Lisbon"
+ },
+ "10118": {
+  "name": "John Lygeros",
+  "page": "https://control.ee.ethz.ch/people/profile.john-lygeros.html",
+  "institution": "ETH Zurich"
+ },
+ "89552": {
+  "name": "Rosane Ushirobira",
+  "page": "https://chercheurs.lille.inria.fr/~ushirobira/",
+  "institution": "Inria"
+ },
+ "135517": {
+  "name": "Nawaf Nazir",
+  "page": "https://www.pnnl.gov/people/nawaf-nazir",
+  "institution": "Pacific Northwest National Laboratory"
+ },
+ "64344": {
+  "name": "Subhrajit Sinha",
+  "page": "https://www.pnnl.gov/projects/foresight/leadership-team",
+  "institution": "Pacific Northwest National Laboratory"
+ },
+ "37498": {
+  "name": "Antonis Papachristodoulou",
+  "page": "https://eng.ox.ac.uk/people/antonis-papachristodoulou/",
+  "institution": "University of Oxford"
+ },
+ "147480": {
+  "name": "Maryam Kamgarpour",
+  "page": "https://people.epfl.ch/maryam.kamgarpour",
+  "institution": "EPFL"
+ },
+ "73412": {
+  "name": "Na Li",
+  "page": "https://seas.harvard.edu/person/na-li",
+  "institution": "Harvard University"
+ },
+ "112895": {
+  "name": "Victoria Kostina",
+  "page": "https://www.eas.caltech.edu/people/vkostina",
+  "institution": "California Institute of Technology"
+ },
+ "35692": {
+  "name": "Eugenio Schuster",
+  "page": "https://engineering.lehigh.edu/faculty/eugenio-schuster",
+  "institution": "Lehigh University"
+ },
+ "48853": {
+  "name": "Shreyas Sundaram",
+  "page": "https://engineering.purdue.edu/~sundara2/",
+  "institution": "Purdue University"
+ },
+ "36134": {
+  "name": "Diego Regruto",
+  "page": "https://www.polito.it/en/staff?p=diego.regruto",
+  "institution": "Politecnico di Torino"
+ },
+ "227404": {
+  "name": "Riccardo Cescon",
+  "page": "https://people.epfl.ch/riccardo.cescon",
+  "institution": "EPFL"
+ },
+ "58709": {
+  "name": "Cristina Stoica",
+  "page": "https://l2s.centralesupelec.fr/en/u/stoica-cristina/",
+  "institution": "CentraleSupélec/L2S, Université Paris-Saclay"
+ },
+ "17335": {
+  "name": "Alberto Bemporad",
+  "page": "https://sys.imtlucca.it/faculty",
+  "institution": "IMT School for Advanced Studies Lucca"
+ },
+ "6758": {
+  "name": "Erik I. Verriest",
+  "page": "https://ece.gatech.edu/directory/erik-i-verriest",
+  "institution": "Georgia Institute of Technology"
+ },
+ "5200": {
+  "name": "Li Qiu",
+  "page": "https://ece.hkust.edu.hk/eeqiu",
+  "institution": "Hong Kong University of Science and Technology"
+ },
+ "230893": {
+  "name": "Lesia Mitridati",
+  "page": "https://orbit.dtu.dk/en/persons/lesia-mitridati",
+  "institution": "Technical University of Denmark"
+ },
+ "223862": {
+  "name": "Florian Dörfler",
+  "page": "https://control.ee.ethz.ch/people/profile.florian-doerfler.html",
+  "institution": "ETH Zurich"
+ },
+ "38589": {
+  "name": "Lacra Pavel",
+  "page": "https://www.ece.utoronto.ca/people/pavel-l/",
+  "institution": "University of Toronto"
+ },
+ "120142": {
+  "name": "Martijn Goorden",
+  "page": "https://www.tue.nl/en/research/researchers/martijn-goorden",
+  "institution": "Eindhoven University of Technology"
+ },
+ "132187": {
+  "name": "David Fridovich-Keil",
+  "page": "https://www.ae.utexas.edu/people/faculty/faculty-directory/fridovich-keil",
+  "institution": "The University of Texas at Austin"
+ },
+ "111825": {
+  "name": "Jean Auriol",
+  "page": "https://l2s.centralesupelec.fr/en/u/auriol-jean/",
+  "institution": "Université Paris-Saclay, CNRS, CentraleSupélec, L2S"
+ },
+ "134856": {
+  "name": "Mladen Cicic",
+  "page": "https://l2s.centralesupelec.fr/en/u/cicic-mladen/",
+  "institution": "CentraleSupélec"
+ },
+ "134987": {
+  "name": "Shirantha Welikala",
+  "page": "https://www.stevens.edu/profile/swelikal",
+  "institution": "Stevens Institute of Technology"
+ },
+ "44233": {
+  "name": "Ioannis Lestas",
+  "page": "https://www.eng.cam.ac.uk/profiles/icl20",
+  "institution": "University of Cambridge"
+ },
+ "34064": {
+  "name": "Daniel E. Quevedo",
+  "page": "https://profiles.sydney.edu.au/daniel.quevedo",
+  "institution": "The University of Sydney"
+ },
+ "29454": {
+  "name": "Amir G. Aghdam",
+  "page": "https://www.concordia.ca/faculty/amir-aghdam.html",
+  "institution": "Concordia University"
+ },
+ "92846": {
+  "name": "Alexander Vladimirsky",
+  "page": "https://math.cornell.edu/alexander-vladimirsky",
+  "institution": "Cornell University"
+ },
+ "34771": {
+  "name": "Maryam Fazel",
+  "page": "https://people.ece.uw.edu/fazel_maryam/",
+  "institution": "University of Washington"
+ },
+ "138599": {
+  "name": "Vrushabh Donge",
+  "page": "https://www.ornl.gov/staff-profile/vrushabh-s-donge",
+  "institution": "Oak Ridge National Laboratory"
+ },
+ "46167": {
+  "name": "Ketan Savla",
+  "page": "https://viterbi.usc.edu/directory/faculty/Savla/Ketan",
+  "institution": "University of Southern California"
+ },
+ "121662": {
+  "name": "Stephen Tu",
+  "page": "https://viterbi.usc.edu/directory/faculty/Tu/Stephen",
+  "institution": "University of Southern California"
+ },
+ "95966": {
+  "name": "Daigo Shishika",
+  "page": "https://cec.gmu.edu/profiles/dshishik",
+  "institution": "George Mason University"
+ },
+ "8775": {
+  "name": "Joel W. Burdick",
+  "page": "https://www.eas.caltech.edu/people/jburdick",
+  "institution": "California Institute of Technology"
+ },
+ "44703": {
+  "name": "Alessandro Abate",
+  "page": "https://www.cs.ox.ac.uk/people/alessandro.abate/",
+  "institution": "University of Oxford"
+ },
+ "5629": {
+  "name": "S. Shankar Sastry",
+  "page": "https://www2.eecs.berkeley.edu/Faculty/Homepages/sastry.html",
+  "institution": "University of California, Berkeley"
+ },
+ "2939": {
+  "name": "Zhong-Ping Jiang",
+  "page": "https://engineering.nyu.edu/faculty/zhong-ping-jiang",
+  "institution": "New York University"
+ },
+ "49756": {
+  "name": "Paul J. Goulart",
+  "page": "https://eng.ox.ac.uk/people/paul-goulart/",
+  "institution": "University of Oxford"
+ },
+ "33170": {
+  "name": "Naira Hovakimyan",
+  "page": "https://mechse.illinois.edu/people/profile/nhovakim",
+  "institution": "University of Illinois Urbana-Champaign"
+ },
+ "733": {
+  "name": "Richard D. Braatz",
+  "page": "https://cheme.mit.edu/profile/richard-d-braatz/",
+  "institution": "Massachusetts Institute of Technology"
+ },
+ "114034": {
+  "name": "Ashutosh Trivedi",
+  "page": "https://www.colorado.edu/cs/ashutosh-trivedi",
+  "institution": "University of Colorado Boulder"
+ },
+ "50151": {
+  "name": "Jr-Shin Li",
+  "page": "https://engineering.washu.edu/faculty/Jr-Shin-Li.html",
+  "institution": "Washington University in St. Louis"
+ },
+ "131514": {
+  "name": "Bryce L. Ferguson",
+  "page": "https://engineering.dartmouth.edu/community/faculty/bryce-ferguson",
+  "institution": "Dartmouth College"
+ },
+ "105642": {
+  "name": "Jack Umenberger",
+  "page": "https://eng.ox.ac.uk/people/jack-umenberger/",
+  "institution": "University of Oxford"
+ },
+ "166320": {
+  "name": "Gökçe Dayanıklı",
+  "page": "https://ise.illinois.edu/directory/profile/gokced",
+  "institution": "University of Illinois Urbana-Champaign"
+ },
+ "96075": {
+  "name": "James M. Fleming",
+  "page": "https://www.lboro.ac.uk/schools/meme/staff/james-fleming/",
+  "institution": "Loughborough University"
+ },
+ "82190": {
+  "name": "Tushar Jain",
+  "page": "https://faculty.iitmandi.ac.in/~tushar/",
+  "institution": "Indian Institute of Technology Mandi"
+ },
+ "29694": {
+  "name": "Andrea Serrani",
+  "page": "https://www.unibo.it/sitoweb/andrea.serrani/en",
+  "institution": "Università di Bologna"
+ },
+ "38926": {
+  "name": "Giancarlo Ferrari-Trecate",
+  "page": "https://people.epfl.ch/giancarlo.ferraritrecate",
+  "institution": "EPFL"
+ },
+ "29376": {
+  "name": "Calin Belta",
+  "page": "https://ece.umd.edu/clark/faculty/1872/Calin-Belta",
+  "institution": "University of Maryland"
+ },
+ "104384": {
+  "name": "Stelios Timotheou",
+  "page": "https://www.kios.ucy.ac.cy/people/stelios-timotheou/",
+  "institution": "University of Cyprus"
+ },
+ "35040": {
+  "name": "Paulo Tabuada",
+  "page": "https://www.ee.ucla.edu/paulo-tabuada/",
+  "institution": "University of California, Los Angeles"
+ },
+ "103541": {
+  "name": "Emiliano Dall'Anese",
+  "page": "https://www.bu.edu/eng/profile/emiliano-dallanese-phd/",
+  "institution": "Boston University"
+ },
+ "27629": {
+  "name": "W.P.M.H. (Maurice) Heemels",
+  "page": "https://www.tue.nl/en/research/researchers/maurice-heemels",
+  "institution": "Eindhoven University of Technology"
+ },
+ "49512": {
+  "name": "Stefano Di Cairano",
+  "page": "https://www.merl.com/people/dicairano",
+  "institution": "Mitsubishi Electric Research Labs"
+ },
+ "55264": {
+  "name": "Ufuk Topcu",
+  "page": "https://ae.utexas.edu/person/ufuk-topcu/",
+  "institution": "The University of Texas at Austin"
+ },
+ "61699": {
+  "name": "Florian Dörfler",
+  "page": "https://control.ee.ethz.ch/people/profile.florian-doerfler.html",
+  "institution": "ETH Zurich"
+ },
+ "43535": {
+  "name": "Abhyudai Singh",
+  "page": "https://www.ece.udel.edu/people/faculty/absingh/",
+  "institution": "University of Delaware"
+ },
+ "105859": {
+  "name": "Kevin Leahy",
+  "page": "https://www.wpi.edu/people/faculty/kleahy",
+  "institution": "Worcester Polytechnic Institute"
+ },
+ "87583": {
+  "name": "Avimanyu Sahoo",
+  "page": "https://www.uah.edu/eng/departments/ece/faculty-staff/avimanyu-sahoo",
+  "institution": "University of Alabama in Huntsville"
+ },
+ "223814": {
+  "name": "Lenart Treven",
+  "page": "https://las.inf.ethz.ch/people/lenart-treven",
+  "institution": "ETH Zürich"
+ },
+ "108966": {
+  "name": "Yue Yu",
+  "page": "https://cse.umn.edu/aem/yue-yu",
+  "institution": "University of Minnesota Twin Cities"
+ },
+ "64296": {
+  "name": "Christian Kirches",
+  "page": "https://www.tu-braunschweig.de/en/mo/team/kirches",
+  "institution": "Technische Universität Braunschweig"
+ },
+ "64577": {
+  "name": "Guodong Shi",
+  "page": "https://profiles.sydney.edu.au/guodong.shi",
+  "institution": "The University of Sydney"
+ },
+ "49488": {
+  "name": "Michel Reniers",
+  "page": "https://www.tue.nl/en/research/researchers/michel-reniers",
+  "institution": "Eindhoven University of Technology"
+ },
+ "81968": {
+  "name": "Rushikesh Kamalapurkar",
+  "page": "https://mae.ufl.edu/people/name/rushikesh-kamalapurkar/",
+  "institution": "University of Florida"
+ },
+ "21179": {
+  "name": "Sonia Martinez",
+  "page": "https://jacobsschool.ucsd.edu/people/profile/sonia-martinez",
+  "institution": "University of California, San Diego"
+ },
+ "37025": {
+  "name": "Hai Lin",
+  "page": "https://engineering.nd.edu/faculty/hai-lin/",
+  "institution": "University of Notre Dame"
+ },
+ "36063": {
+  "name": "Denis Efimov",
+  "page": "https://chercheurs.lille.inria.fr/~efimov/",
+  "institution": "Inria Lille"
+ },
+ "60548": {
+  "name": "Necmiye Ozay",
+  "page": "https://robotics.umich.edu/people/faculty/necmiye-ozay/",
+  "institution": "University of Michigan"
+ },
+ "8491": {
+  "name": "Claire J. Tomlin",
+  "page": "https://www2.eecs.berkeley.edu/Faculty/Homepages/tomlin.html",
+  "institution": "UC Berkeley"
+ },
+ "38881": {
+  "name": "Dimos V. Dimarogonas",
+  "page": "https://www.kth.se/profile/dimos",
+  "institution": "KTH Royal Institute of Technology"
+ },
+ "62210": {
+  "name": "Huazhen Fang",
+  "page": "https://engineering.msu.edu/directory/faculty/hfang",
+  "institution": "Michigan State University"
+ },
+ "44491": {
+  "name": "Thomas Meurer",
+  "page": "https://www.mvm.kit.edu/DPE_Staff_tmeurer.php",
+  "institution": "Karlsruhe Institute of Technology"
+ },
+ "78299": {
+  "name": "Sergio Grammatico",
+  "page": "https://www.tudelft.nl/en/staff/s.grammatico/",
+  "institution": "Delft University of Technology"
+ },
+ "129477": {
+  "name": "Luca Laurenti",
+  "page": "https://www.tudelft.nl/en/staff/l.laurenti/",
+  "institution": "Delft University of Technology"
+ },
+ "85803": {
+  "name": "Emma Tegling",
+  "page": "https://portal.research.lu.se/en/persons/emma-tegling/",
+  "institution": "Lund University"
+ },
+ "32250": {
+  "name": "Alexander Lanzon",
+  "page": "https://research.manchester.ac.uk/en/persons/alexander.lanzon",
+  "institution": "The University of Manchester"
+ },
+ "109954": {
+  "name": "Abraham P. Vinod",
+  "page": "https://www.merl.com/people/vinod",
+  "institution": "Mitsubishi Electric Research Laboratories"
+ },
+ "166682": {
+  "name": "Amritam Das",
+  "page": "https://research.tue.nl/en/persons/amritam-das",
+  "institution": "Eindhoven University of Technology"
+ },
+ "39900": {
+  "name": "Sandra Hirche",
+  "page": "https://www.ce.cit.tum.de/itr/hirche/",
+  "institution": "Technical University of Munich"
+ },
+ "55548": {
+  "name": "Marco Pavone",
+  "page": "https://profiles.stanford.edu/marco-pavone",
+  "institution": "Stanford University"
+ },
+ "80517": {
+  "name": "Markus Schöberl",
+  "page": "https://www.jku.at/en/institute-of-control-systems/about-us/team/markus-schoeberl/",
+  "institution": "Johannes Kepler University Linz"
+ },
+ "73580": {
+  "name": "Florin Stoican",
+  "page": "https://acse.pub.ro/index.php/personal/florin-stoican",
+  "institution": "Universitatea Nationala De Stiinta Si Tehnologie POLITEHNICA BUCURESTI"
  }
 }
