@@ -5,24 +5,31 @@ import { useState } from 'react';
 import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Hero } from '@/components/hero';
+import { Illustration } from '@/components/illustrations';
 import { PeekLink } from '@/components/peek-link';
-import { EventRow, SessionCard, useSessionActions } from '@/components/program-items';
+import { useSessionActions } from '@/components/program-items';
+import { TAB_HREF } from '@/components/tab-context';
 import { GlassSurface } from '@/components/ui/glass';
 import { Icon, type IconName } from '@/components/ui/icon';
-import { Button, Card, Chip, haptic, SectionHeader, Stagger, styles as ui } from '@/components/ui/primitives';
+import { Button, Card, haptic, Stagger, styles as ui } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
 import { BottomTabInset, MaxContentWidth, Palette, Radius, Spacing, sessionTypeStyle } from '@/constants/theme';
 import { usePrefs } from '@/data/prefs';
 import { useData } from '@/data/store';
 import { agoLabel, formatDate, formatRange, formatTime, hstParts, hstToEpoch, minutesOf, PREVIEW_MOMENTS, relativeFromNow } from '@/data/time';
-import type { Session } from '@/data/types';
+import type { Announcement, Session } from '@/data/types';
 import { useNow, useRealNow } from '@/hooks/use-now';
-import { TAB_HREF } from '@/components/tab-context';
 import { useTheme } from '@/hooks/use-theme';
 
 const KICKOFF = hstToEpoch('2026-12-14', '08:30');
 const WRAP_UP = hstToEpoch('2026-12-18', '20:00');
+const LIVE_ROWS = 3;
 
+/**
+ * Home. Deliberately calm: the sky header, one focus card (your next pick or the countdown),
+ * a compact "now" card, round shortcuts, the next event and the plenary speakers.
+ * The full live board lives in the Program tab.
+ */
 export default function TodayScreen() {
   const theme = useTheme();
   const router = useRouter();
@@ -53,8 +60,7 @@ export default function TodayScreen() {
     return slots.find((s) => s.start && minutesOf(s.start) > minutesOf(hm)) ?? null;
   })();
 
-  const todaysEvents = info.events.filter((e) => e.day === today);
-  const upcomingEvents = todaysEvents.filter((e) => hstToEpoch(e.day, e.end) > now);
+  const nextEvent = info.events.find((e) => e.day === today && hstToEpoch(e.day, e.end) > now);
 
   const myNext = (() => {
     const items: { at: number; label: string; sub: string; onPress: () => void }[] = [];
@@ -84,8 +90,6 @@ export default function TodayScreen() {
     return items.sort((a, b) => a.at - b.at)[0] ?? null;
   })();
 
-  const plenaryToday = day ? info.plenaries.find((p) => idx.sessionById.get(p.sessionId)?.day === day.id) : undefined;
-
   const onRefresh = async () => {
     setRefreshing(true);
     await refresh();
@@ -95,6 +99,16 @@ export default function TodayScreen() {
   const startPreview = (date: string, time: string) => {
     haptic.success();
     prefs.update({ demo: { target: hstToEpoch(date, time), setAt: Date.now() } });
+  };
+
+  const openWifi = async () => {
+    if (info.wifi.password) {
+      await Clipboard.setStringAsync(info.wifi.password);
+      haptic.success();
+      if (Platform.OS !== 'web') Alert.alert('Password copied', `Join “${info.wifi.network}” and paste.`);
+    } else {
+      router.push('/venue');
+    }
   };
 
   return (
@@ -129,19 +143,7 @@ export default function TodayScreen() {
 
       <Stagger style={styles.body}>
         {info.announcements.map((a) => (
-          <Card
-            key={a.id}
-            style={[styles.announcement, a.level === 'important' && { borderColor: `${theme.accent}66` }]}>
-            <View style={[styles.annIcon, { backgroundColor: `${a.level === 'important' ? theme.accent : theme.tint}1C` }]}>
-              <Icon name="megaphone" size={18} color={a.level === 'important' ? theme.accent : theme.tint} />
-            </View>
-            <View style={{ flex: 1, gap: 3 }}>
-              <AppText variant="subheading">{a.title}</AppText>
-              <AppText variant="callout" color="textSecondary">
-                {a.body}
-              </AppText>
-            </View>
-          </Card>
+          <AnnouncementBanner key={a.id} announcement={a} />
         ))}
 
         {phase === 'before' && <Countdown now={now} onPreview={startPreview} />}
@@ -156,123 +158,126 @@ export default function TodayScreen() {
         )}
 
         {myNext && (
-          <Card onPress={myNext.onPress} style={styles.myNext}>
-            <View style={[styles.annIcon, { backgroundColor: '#F5A52422' }]}>
-              <Icon name="starFill" size={18} color="#F5A524" />
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <AppText variant="overline" color="textSecondary">
+          <Card onPress={myNext.onPress} style={{ gap: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Icon name="starFill" size={13} color="#D98A0B" />
+              <AppText variant="overline" tint="#D98A0B">
                 {myNext.at <= now ? 'Yours · live now' : `Your next · ${relativeFromNow(myNext.at, now)}`}
               </AppText>
-              <AppText variant="subheading" numberOfLines={2}>
-                {myNext.label}
-              </AppText>
-              <AppText variant="caption" color="textSecondary">
-                {myNext.sub}
-              </AppText>
             </View>
-            <Icon name="chevron" size={13} color={theme.textTertiary} />
+            <AppText variant="heading" numberOfLines={3} style={styles.focusTitle}>
+              {myNext.label}
+            </AppText>
+            <AppText variant="callout" color="textSecondary">
+              {myNext.sub}
+            </AppText>
           </Card>
         )}
 
         {phase === 'during' && day && (
-          <>
-            <SectionHeader
-              overline={formatDate(day.date, { weekday: true })}
-              title={live.length ? 'Happening now' : 'Today'}
-              action="Full day"
-              onAction={() => router.navigate(TAB_HREF.program)}
-            />
-            {live.length > 0 ? (
-              <View style={{ gap: Spacing.two }}>
-                {live.slice(0, 6).map((s) => (
-                  <SessionCard key={s.id} session={s} now={now} showTime compact />
-                ))}
-                {live.length > 6 && (
-                  <Button label={`All ${live.length} live sessions`} icon="calendar" onPress={() => router.navigate(TAB_HREF.program)} />
-                )}
-              </View>
-            ) : (
-              <Card>
-                <AppText variant="callout" color="textSecondary">
-                  {nextSlot ? 'Between sessions — grab a coffee and enjoy the breeze.' : 'Sessions are done for today.'}
-                </AppText>
-              </Card>
-            )}
-
+          <Card style={styles.nowCard}>
+            <View style={styles.nowHead}>
+              {live.length > 0 && <View style={[styles.liveDot, { backgroundColor: theme.live }]} />}
+              <AppText variant="label" style={{ flex: 1 }}>
+                {live.length
+                  ? `${live.length} session${live.length === 1 ? '' : 's'} live now`
+                  : nextSlot
+                    ? 'Between sessions — grab a coffee and enjoy the breeze'
+                    : 'Sessions are done for today'}
+              </AppText>
+              <AppText
+                variant="label"
+                tint={theme.tint}
+                accessibilityRole="button"
+                onPress={() => router.navigate(TAB_HREF.program)}>
+                Full day
+              </AppText>
+            </View>
+            {live.slice(0, LIVE_ROWS).map((s) => (
+              <NowRow key={s.id} session={s} />
+            ))}
             {nextSlot && (
-              <>
-                <SectionHeader
-                  overline={`Up next · ${formatRange(nextSlot.start, nextSlot.end, prefs.use24h)}`}
-                  title={`${nextSlot.sessions.length} session${nextSlot.sessions.length === 1 ? '' : 's'}`}
-                />
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.bleedContent}>
-                  {nextSlot.sessions.map((s) => (
-                    <NextCard key={s.id} session={s} />
-                  ))}
-                </ScrollView>
-              </>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.navigate(TAB_HREF.program)}
+                style={({ pressed }) => [styles.upNext, { borderTopColor: theme.border }, pressed && ui.pressed]}>
+                <AppText variant="caption" color="textSecondary" style={{ flex: 1 }}>
+                  Up next {formatRange(nextSlot.start, nextSlot.end, prefs.use24h)} · {nextSlot.sessions.length} session
+                  {nextSlot.sessions.length === 1 ? '' : 's'}
+                </AppText>
+                <Icon name="chevron" size={12} color={theme.textTertiary} />
+              </Pressable>
             )}
-          </>
+          </Card>
         )}
 
-        <View style={styles.tiles}>
-          <Tile
-            icon="wifi"
-            color={Palette.reef}
-            title="Wi-Fi"
-            subtitle={info.wifi.network ?? 'Coming soon'}
-            onPress={async () => {
-              if (info.wifi.password) {
-                await Clipboard.setStringAsync(info.wifi.password);
-                haptic.success();
-                if (Platform.OS !== 'web') Alert.alert('Password copied', `Join “${info.wifi.network}” and paste.`);
-              } else {
-                router.push('/venue');
-              }
-            }}
-          />
-          <Tile icon="building" color={Palette.lagoon} title="Venue & rooms" subtitle="Hilton Hawaiian Village" onPress={() => router.push('/venue')} />
-          <Tile icon="food" color={Palette.coral} title="Eat & drink" subtitle="Local favorites nearby" onPress={() => router.push('/eat')} />
-          <Tile icon="party" color={Palette.hibiscus} title="Social" subtitle="Receptions & events" onPress={() => router.push('/social')} />
+        <View style={styles.shortcuts}>
+          <Shortcut icon="wifi" color={Palette.reef} label="Wi-Fi" onPress={openWifi} />
+          <Shortcut icon="building" color={Palette.lagoon} label="Rooms" onPress={() => router.push('/venue')} />
+          <Shortcut icon="food" color={Palette.coral} label="Eat" onPress={() => router.push('/eat')} />
+          <Shortcut icon="party" color={Palette.hibiscus} label="Social" onPress={() => router.push('/social')} />
         </View>
 
-        {phase === 'during' && upcomingEvents.length > 0 && (
-          <>
-            <SectionHeader overline="Around the conference" title="Events today" />
-            <Card style={{ paddingVertical: 4 }}>
-              {upcomingEvents.map((e) => (
-                <EventRow key={e.id} event={e} now={now} />
+        {phase === 'during' && nextEvent && (
+          <Pressable onPress={() => router.push('/social')} style={({ pressed }) => [styles.eventLine, pressed && ui.pressed]}>
+            <AppText variant="overline" color="textTertiary">
+              Later today
+            </AppText>
+            <AppText variant="callout">
+              <AppText variant="callout" style={{ fontWeight: '600', fontVariant: ['tabular-nums'] }}>
+                {formatTime(nextEvent.start, prefs.use24h)}
+              </AppText>
+              {'  '}
+              {nextEvent.title}
+            </AppText>
+            <AppText variant="caption" color="textSecondary">
+              {nextEvent.location}
+            </AppText>
+          </Pressable>
+        )}
+
+        {phase !== 'after' && info.plenaries.length > 0 && (
+          <View style={{ gap: 12 }}>
+            <AppText
+              variant="overline"
+              color="textTertiary"
+              style={{ paddingHorizontal: 4 }}
+              accessibilityRole="button"
+              onPress={() => router.push('/plenaries')}>
+              Plenary speakers
+            </AppText>
+            <View style={styles.speakers}>
+              {info.plenaries.map((p) => (
+                <Pressable
+                  key={p.sessionId}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Plenary: ${p.name}`}
+                  onPress={() => router.push({ pathname: '/session/[id]', params: { id: p.sessionId } })}
+                  style={({ pressed }) => [styles.speaker, pressed && ui.pressed]}>
+                  {p.photo ? (
+                    <Image source={p.photo} style={[styles.avatar, { borderColor: theme.backgroundElement }]} contentFit="cover" transition={200} />
+                  ) : (
+                    <View style={[styles.avatar, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]} />
+                  )}
+                  <AppText variant="caption" numberOfLines={2} style={{ textAlign: 'center' }}>
+                    {p.name}
+                  </AppText>
+                </Pressable>
               ))}
-            </Card>
-          </>
+            </View>
+          </View>
         )}
 
-        {plenaryToday ? (
-          <>
-            <SectionHeader overline="Today’s plenary" title={plenaryToday.label ?? 'Plenary lecture'} />
-            <PlenaryCard sessionId={plenaryToday.sessionId} />
-          </>
-        ) : (
-          phase !== 'after' && (
-            <>
-              <SectionHeader overline="Keynotes" title="Plenary speakers" action="All" onAction={() => router.push('/plenaries')} />
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.bleedContent}>
-                {info.plenaries.map((p) => (
-                  <PlenaryMini key={p.sessionId} sessionId={p.sessionId} />
-                ))}
-              </ScrollView>
-            </>
-          )
-        )}
-
-        <Pressable onPress={() => router.push('/about')} style={styles.footer}>
-          <Icon name={sync.state === 'offline' ? 'warning' : 'check'} size={13} color={theme.textTertiary} />
-          <AppText variant="caption" color="textTertiary">
-            Program updated {program.meta.sourceUpdated ?? '—'}
-            {sync.lastChecked ? ` · checked ${agoLabel(sync.lastChecked, realNow)}` : ''}
-          </AppText>
-        </Pressable>
+        <View style={styles.signoff}>
+          <Illustration name="hibiscus" size={64} />
+          <Pressable onPress={() => router.push('/about')} style={styles.footer}>
+            <Icon name={sync.state === 'offline' ? 'warning' : 'check'} size={13} color={theme.textTertiary} />
+            <AppText variant="caption" color="textTertiary">
+              Program updated {program.meta.sourceUpdated ?? '—'}
+              {sync.lastChecked ? ` · checked ${agoLabel(sync.lastChecked, realNow)}` : ''}
+            </AppText>
+          </Pressable>
+        </View>
       </Stagger>
     </ScrollView>
   );
@@ -289,201 +294,126 @@ function HeroTag({ icon, text }: { icon: IconName; text: string }) {
   );
 }
 
+/** One slim line; tap to read the whole announcement. */
+function AnnouncementBanner({ announcement: a }: { announcement: Announcement }) {
+  const theme = useTheme();
+  const [open, setOpen] = useState(false);
+  const color = a.level === 'important' ? theme.accent : theme.tint;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      onPress={() => {
+        haptic.tap();
+        setOpen((o) => !o);
+      }}
+      style={[styles.banner, { backgroundColor: `${color}14`, borderRadius: open ? Radius.lg : Radius.pill }]}>
+      <View style={styles.bannerRow}>
+        <Icon name="megaphone" size={15} color={color} />
+        <AppText variant="label" tint={color} numberOfLines={open ? undefined : 1} style={{ flex: 1 }}>
+          {a.title}
+        </AppText>
+        <View style={{ transform: [{ rotate: open ? '90deg' : '0deg' }] }}>
+          <Icon name="chevron" size={12} color={color} />
+        </View>
+      </View>
+      {open && (
+        <AppText variant="callout" color="textSecondary" style={{ paddingLeft: 23 }}>
+          {a.body}
+        </AppText>
+      )}
+    </Pressable>
+  );
+}
+
 function Countdown({ now, onPreview }: { now: number; onPreview: (date: string, time: string) => void }) {
   const theme = useTheme();
+  const [showPreview, setShowPreview] = useState(false);
   const ms = Math.max(0, KICKOFF - now);
   const days = Math.floor(ms / 86_400_000);
   const hours = Math.floor((ms % 86_400_000) / 3_600_000);
   return (
-    <Card style={{ gap: Spacing.three }}>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: Spacing.three }}>
-        <View>
-          <AppText variant="display" tint={theme.tint} style={{ fontSize: 52, lineHeight: 56 }}>
-            {days}
-          </AppText>
-          <AppText variant="overline" color="textSecondary">
-            days
-          </AppText>
-        </View>
-        <View>
-          <AppText variant="display" tint={theme.accent} style={{ fontSize: 52, lineHeight: 56 }}>
-            {hours}
-          </AppText>
-          <AppText variant="overline" color="textSecondary">
-            hours
-          </AppText>
-        </View>
-        <View style={{ flex: 1, paddingBottom: 4 }}>
-          <AppText variant="callout" color="textSecondary">
-            until workshops open on Monday, December 14. The main program runs Dec 15–18.
-          </AppText>
-        </View>
-      </View>
-      <View style={{ gap: Spacing.two }}>
-        <AppText variant="label" color="textSecondary">
-          Preview a conference moment
+    <Card style={{ gap: 6, paddingVertical: Spacing.four }}>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+        <AppText variant="display" tint={theme.tint} style={{ fontSize: 64, lineHeight: 68 }}>
+          {days > 0 ? days : hours}
         </AppText>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <AppText variant="heading" color="textSecondary">
+          {days > 0 ? (days === 1 ? 'day' : 'days') : hours === 1 ? 'hour' : 'hours'}
+        </AppText>
+      </View>
+      <AppText variant="callout" color="textSecondary">
+        until we gather on Waikīkī. Workshops open Monday, December 14; the main program runs Tuesday to Friday.
+      </AppText>
+      <AppText
+        variant="label"
+        tint={theme.tint}
+        accessibilityRole="button"
+        onPress={() => setShowPreview((v) => !v)}
+        style={{ marginTop: 6 }}>
+        {showPreview ? 'Hide preview' : 'Preview the week  ›'}
+      </AppText>
+      {showPreview && (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
           {PREVIEW_MOMENTS.map((m) => (
             <Button key={m.label} label={m.label} icon="play" onPress={() => onPreview(m.date, m.time)} style={{ paddingVertical: 9 }} />
           ))}
         </View>
-      </View>
+      )}
     </Card>
   );
 }
 
-function Tile({
-  icon,
-  color,
-  title,
-  subtitle,
-  onPress,
-}: {
-  icon: IconName;
-  color: string;
-  title: string;
-  subtitle: string;
-  onPress: () => void;
-}) {
-  const theme = useTheme();
+/** A live session as one line, with the usual long-press preview and menu on iOS. */
+function NowRow({ session: s }: { session: Session }) {
+  const prefs = usePrefs();
+  const actions = useSessionActions(s);
+  const t = sessionTypeStyle(s.type);
+  const starred = prefs.isSessionStarred(s.id);
+  return (
+    <PeekLink
+      href={{ pathname: '/session/[id]', params: { id: s.id } }}
+      actions={actions}
+      accessibilityLabel={`${t.label} session ${s.title}, ${s.room}, until ${s.end}`}
+      style={styles.nowRow}
+      pressedStyle={ui.pressed}>
+      <View style={[styles.typeBar, { backgroundColor: t.color }]} />
+      <View style={{ flex: 1 }}>
+        <AppText variant="callout" numberOfLines={1} style={{ fontWeight: '600' }}>
+          {s.title}
+        </AppText>
+        <AppText variant="caption" color="textSecondary" numberOfLines={1}>
+          {t.label} · {s.room} · until {formatTime(s.end, prefs.use24h)}
+        </AppText>
+      </View>
+      {starred && <Icon name="starFill" size={13} color="#F5A524" />}
+    </PeekLink>
+  );
+}
+
+function Shortcut({ icon, color, label, onPress }: { icon: IconName; color: string; label: string; onPress: () => void }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       onPress={() => {
         haptic.tap();
         onPress();
       }}
-      style={({ pressed }) => [
-        styles.tile,
-        { backgroundColor: theme.backgroundElement, borderColor: theme.border },
-        pressed && ui.pressed,
-      ]}>
-      <View style={[styles.tileIcon, { backgroundColor: `${color}1F` }]}>
-        <Icon name={icon} size={20} color={color} />
+      style={({ pressed }) => [styles.shortcut, pressed && ui.pressed]}>
+      <View style={[styles.shortcutIcon, { backgroundColor: `${color}1C` }]}>
+        <Icon name={icon} size={22} color={color} />
       </View>
-      <AppText variant="subheading">{title}</AppText>
-      <AppText variant="caption" color="textSecondary" numberOfLines={1}>
-        {subtitle}
+      <AppText variant="caption" color="textSecondary">
+        {label}
       </AppText>
     </Pressable>
   );
 }
 
-function NextCard({ session }: { session: Session }) {
-  const theme = useTheme();
-  const t = sessionTypeStyle(session.type);
-  const prefs = usePrefs();
-  const actions = useSessionActions(session);
-  const starred = prefs.isSessionStarred(session.id);
-  return (
-    <PeekLink
-      href={{ pathname: '/session/[id]', params: { id: session.id } }}
-      actions={actions}
-      zoom
-      accessibilityLabel={`${t.label} session ${session.title}, ${session.room}`}
-      style={[
-        styles.nextCard,
-        { backgroundColor: theme.backgroundElement, borderColor: starred ? '#F5A52488' : theme.border },
-      ]}
-      pressedStyle={ui.pressed}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        <Chip label={t.label} color={t.color} />
-        {starred && <Icon name="starFill" size={14} color="#F5A524" />}
-      </View>
-      <AppText variant="callout" style={{ fontWeight: '600' }} numberOfLines={3}>
-        {session.title}
-      </AppText>
-      <View style={{ flex: 1 }} />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-        <Icon name="pin" size={12} color={theme.textSecondary} />
-        <AppText variant="caption" color="textSecondary" numberOfLines={1}>
-          {session.room}
-        </AppText>
-      </View>
-    </PeekLink>
-  );
-}
-
-function usePlenary(sessionId: string) {
-  const { info, idx } = useData();
-  const p = info.plenaries.find((x) => x.sessionId === sessionId);
-  const s = idx.sessionById.get(sessionId);
-  return { p, s, day: s ? idx.dayById.get(s.day) : undefined };
-}
-
-function PlenaryCard({ sessionId }: { sessionId: string }) {
-  const router = useRouter();
-  const prefs = usePrefs();
-  const { p, s, day } = usePlenary(sessionId);
-  if (!p || !s) return null;
-  return (
-    <Card onPress={() => router.push({ pathname: '/session/[id]', params: { id: s.id } })} style={styles.plenary}>
-      {p.photo && <Image source={p.photo} style={styles.plenaryPhoto} contentFit="cover" transition={200} />}
-      <View style={{ flex: 1, gap: 4 }}>
-        <AppText variant="subheading" numberOfLines={3} style={{ fontFamily: 'Fraunces_600SemiBold', fontSize: 18 }}>
-          {s.title}
-        </AppText>
-        <AppText variant="callout" style={{ fontWeight: '600' }}>
-          {p.name}
-        </AppText>
-        <AppText variant="caption" color="textSecondary">
-          {day?.short} {formatRange(s.start, s.end, prefs.use24h)} · {s.room}
-        </AppText>
-      </View>
-    </Card>
-  );
-}
-
-function PlenaryMini({ sessionId }: { sessionId: string }) {
-  const { p, s, day } = usePlenary(sessionId);
-  if (!p || !s) return null;
-  return <PlenaryMiniCard plenary={p} session={s} dayName={day?.name} />;
-}
-
-type Plenary = NonNullable<ReturnType<typeof usePlenary>['p']>;
-
-// Split out so the menu hook always runs with a session in hand.
-function PlenaryMiniCard({ plenary: p, session: s, dayName }: { plenary: Plenary; session: Session; dayName?: string }) {
-  const theme = useTheme();
-  const actions = useSessionActions(s);
-  return (
-    <PeekLink
-      href={{ pathname: '/session/[id]', params: { id: s.id } }}
-      actions={actions}
-      zoom
-      accessibilityLabel={`Plenary: ${p.name}, ${s.title}`}
-      style={[styles.plenaryMini, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}
-      pressedStyle={ui.pressed}>
-      {p.photo && <Image source={p.photo} style={styles.plenaryMiniPhoto} contentFit="cover" transition={200} />}
-      <View style={{ padding: 12, gap: 3 }}>
-        <AppText variant="overline" tint={theme.tint}>
-          {dayName} {p.label ? `· ${p.label}` : ''}
-        </AppText>
-        <AppText variant="callout" style={{ fontWeight: '700' }}>
-          {p.name}
-        </AppText>
-        <AppText variant="caption" color="textSecondary" numberOfLines={2}>
-          {s.title}
-        </AppText>
-      </View>
-    </PeekLink>
-  );
-}
-
-
 const styles = StyleSheet.create({
   heroMeta: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: Spacing.two },
-  bleed: { marginHorizontal: -Spacing.three },
-  bleedContent: { gap: 12, paddingHorizontal: Spacing.three },
-  heroTag: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
-    borderRadius: Radius.pill,
-  },
+  heroTag: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 11, paddingVertical: 6, borderRadius: Radius.pill },
   heroTagFallback: {
     backgroundColor: 'rgba(255,255,255,0.14)',
     borderWidth: StyleSheet.hairlineWidth,
@@ -505,39 +435,32 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
     paddingHorizontal: Spacing.three,
-    gap: Spacing.three,
+    gap: Spacing.four,
     marginTop: -Spacing.two,
   },
-  announcement: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
-  annIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
-  myNext: { flexDirection: 'row', gap: 12, alignItems: 'center' },
-  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  tile: {
-    flexGrow: 1,
-    flexBasis: '45%',
-    borderRadius: Radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    padding: 14,
-    gap: 4,
-    boxShadow: '0 4px 14px rgba(6, 42, 51, 0.05)',
+  banner: { paddingHorizontal: 14, paddingVertical: 11, gap: 6 },
+  bannerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  focusTitle: { fontFamily: 'Fraunces_600SemiBold', fontSize: 22, lineHeight: 27 },
+  nowCard: { paddingVertical: 6, paddingHorizontal: 0 },
+  nowHead: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 10 },
+  liveDot: { width: 8, height: 8, borderRadius: 4 },
+  nowRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 9 },
+  typeBar: { width: 3, alignSelf: 'stretch', borderRadius: 2 },
+  upNext: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+    paddingHorizontal: 16,
+    paddingVertical: 11,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
-  tileIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
-  nextCard: {
-    width: 220,
-    minHeight: 136,
-    borderRadius: Radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    padding: 12,
-    gap: 8,
-  },
-  plenary: { flexDirection: 'row', gap: 14, alignItems: 'center' },
-  plenaryPhoto: { width: 84, height: 104, borderRadius: Radius.sm },
-  plenaryMini: {
-    width: 200,
-    borderRadius: Radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    overflow: 'hidden',
-  },
-  plenaryMiniPhoto: { width: '100%', height: 150 },
-  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: Spacing.three },
+  shortcuts: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 6 },
+  shortcut: { alignItems: 'center', gap: 6, width: 72 },
+  shortcutIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  eventLine: { gap: 3, paddingHorizontal: 4 },
+  speakers: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 14 },
+  speaker: { width: 78, alignItems: 'center', gap: 6 },
+  avatar: { width: 66, height: 66, borderRadius: 33, borderWidth: 2 },
+  signoff: { alignItems: 'center', gap: Spacing.two, marginTop: Spacing.three },
+  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: Spacing.two },
 });
