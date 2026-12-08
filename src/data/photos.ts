@@ -301,6 +301,7 @@ export const PHOTOS: Record<string, number> = {
   '95955': require('@/assets/photos/95955.jpg'),
   '95966': require('@/assets/photos/95966.jpg'),
   '96075': require('@/assets/photos/96075.jpg'),
+  '96832': require('@/assets/photos/96832.jpg'),
   '97370': require('@/assets/photos/97370.jpg'),
   '97396': require('@/assets/photos/97396.jpg'),
   '98408': require('@/assets/photos/98408.jpg'),
