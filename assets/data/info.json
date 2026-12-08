@@ -108,6 +108,17 @@
       "kind": "social"
     },
     {
+      "id": "mo-soccer",
+      "day": "2026-12-14",
+      "start": "20:00",
+      "end": "22:00",
+      "title": "CDC Soccer/Football Cup for Faculty",
+      "location": "University of Hawaiʻi (tentative)",
+      "kind": "social",
+      "note": "Friendly match on an outdoor turf field, rain or shine. Time and place are tentative; register on the conference site so jerseys can be ordered.",
+      "url": "https://cdc2026.ieeecss.org/outreach/annual-cdc-soccer-football-cup-for-faculty"
+    },
+    {
       "id": "tu-breakfast",
       "day": "2026-12-15",
       "start": "07:30",
@@ -133,7 +144,7 @@
       "start": "12:00",
       "end": "13:30",
       "title": "Women in Control Luncheon",
-      "location": "Rainbow Suite / Patio",
+      "location": "Rainbow Suite",
       "kind": "outreach",
       "note": "With Melanie Zeilinger (ETH Zurich) and Joudi Hajar (Caltech). Open to all.",
       "url": "https://cdc2026.ieeecss.org/outreach/women-in-control-luncheon"
@@ -144,7 +155,7 @@
       "start": "15:15",
       "end": "15:45",
       "title": "Afternoon Coffee Break",
-      "location": "Coral Lounge",
+      "location": "Coral Lounge & Palace Lounge",
       "kind": "break"
     },
     {
@@ -162,7 +173,7 @@
       "day": "2026-12-15",
       "start": "18:00",
       "end": "19:00",
-      "title": "Newcomers Reception",
+      "title": "Newcomers Aperitif",
       "location": "Great Lawn",
       "kind": "social"
     },
@@ -190,7 +201,7 @@
       "start": "15:15",
       "end": "15:45",
       "title": "Afternoon Coffee Break",
-      "location": "Coral Lounge",
+      "location": "Coral Lounge & Palace Lounge",
       "kind": "break"
     },
     {
@@ -199,7 +210,7 @@
       "start": "18:00",
       "end": "19:00",
       "title": "Meet the Faculty Candidates Poster Session",
-      "location": "Location TBD",
+      "location": "South Pacific 1–3 & Coral 1",
       "kind": "outreach",
       "url": "https://cdc2026.ieeecss.org/students/meet-the-faculty-candidates-poster-session"
     },
@@ -209,10 +220,21 @@
       "start": "18:00",
       "end": "21:00",
       "title": "NextCom CSS Social on the Beach",
-      "location": "Location TBD",
+      "location": "Ala Moana Beach Park",
       "kind": "social",
       "note": "Food, soft drinks, beach games and live entertainment for young researchers and the CSS community.",
       "url": "https://cdc2026.ieeecss.org/students/nextcom-css-social-on-the-beach"
+    },
+    {
+      "id": "th-outreach-day",
+      "day": "2026-12-17",
+      "start": "09:00",
+      "end": "13:00",
+      "title": "Hawaiʻi Outreach Day: Robotics, Control and Future STEM Pathways",
+      "location": "Coral Lounge & Coral 3-5",
+      "kind": "outreach",
+      "note": "Local middle and high school students meet robotics teams and CDC researchers: demos in the Coral Lounge from 9, then talks in Coral 3-5. Tentative program.",
+      "url": "https://cdc2026.ieeecss.org/outreach/robotics-control-and-future-stem-pathways"
     },
     {
       "id": "th-coffee-am",
@@ -229,7 +251,7 @@
       "start": "15:15",
       "end": "15:45",
       "title": "Afternoon Coffee Break",
-      "location": "Coral Lounge",
+      "location": "Coral Lounge & Palace Lounge",
       "kind": "break"
     },
     {
@@ -238,7 +260,7 @@
       "start": "18:00",
       "end": "19:30",
       "title": "Award Ceremony",
-      "location": "Tapa Ballroom",
+      "location": "Tapa 2 (Tapa Ballroom)",
       "kind": "ceremony"
     },
     {
@@ -265,7 +287,7 @@
       "start": "13:30",
       "end": "15:15",
       "title": "Live Podcast: Coffee and Control",
-      "location": "Nautilus II",
+      "location": "Nautilus 2",
       "kind": "outreach",
       "note": "Live panel with Naira Hovakimyan, Gioele Zardini and Jeff Shamma, hosted by Lucy Hodgins.",
       "url": "https://cdc2026.ieeecss.org/outreach/live-podcast-coffee-and-control"
@@ -276,7 +298,7 @@
       "start": "15:15",
       "end": "15:45",
       "title": "Afternoon Coffee Break",
-      "location": "Coral Lounge",
+      "location": "Coral Lounge & Palace Lounge",
       "kind": "break"
     },
     {
