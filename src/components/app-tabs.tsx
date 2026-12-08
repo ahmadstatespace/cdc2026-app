@@ -29,8 +29,8 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="(info)">
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'beach.umbrella', selected: 'beach.umbrella.fill' }} md="beach_access" />
+        <NativeTabs.Trigger.Label>Info & Maps</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} md="map" />
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="(search)" role="search" disableAutomaticSearchActivation>

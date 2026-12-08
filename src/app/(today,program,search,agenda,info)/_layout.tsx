@@ -9,7 +9,7 @@ const TITLES: Record<TabGroup, string> = {
   '(program)': 'Program',
   '(search)': 'Search',
   '(agenda)': 'My CDC',
-  '(info)': 'Info',
+  '(info)': 'Info & Maps',
 };
 
 /**

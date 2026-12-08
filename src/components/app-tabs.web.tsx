@@ -71,7 +71,7 @@ export default function AppTabs() {
             <TabButton icon="star" label="My CDC" />
           </TabTrigger>
           <TabTrigger name="(info)" href="/(info)" asChild>
-            <TabButton icon="beach" label="Info" />
+            <TabButton icon="map" label="Info & Maps" />
           </TabTrigger>
           <TabTrigger name="(search)" href="/(search)" asChild>
             <TabButton icon="search" label="Search" />

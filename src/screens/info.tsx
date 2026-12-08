@@ -2,12 +2,14 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { FloorPlan } from '@/components/floor-plan';
 import { Hero } from '@/components/hero';
-import { Group, ListRow, SectionHeader } from '@/components/ui/primitives';
+import { Card, Group, ListRow, SectionHeader } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
 import { BottomTabInset, MaxContentWidth, Palette, Radius, Spacing } from '@/constants/theme';
 import { openWeb } from '@/data/links';
 import { useData } from '@/data/store';
+import { PLANS } from '@/data/venue-maps';
 import { useTheme } from '@/hooks/use-theme';
 
 export default function InfoScreen() {
@@ -25,14 +27,61 @@ export default function InfoScreen() {
           {info.conference.city}
         </AppText>
         <AppText variant="title" tint="#fff">
-          Info
+          Info & Maps
         </AppText>
         <AppText variant="callout" tint="rgba(255,255,255,0.9)">
-          Venue, food, people and everything in between.
+          Find your room, then food, people and everything in between.
         </AppText>
       </Hero>
 
       <View style={styles.body}>
+        <Card onPress={() => router.push('/maps')} accessibilityLabel="Open the venue maps" style={styles.mapCard}>
+          <View pointerEvents="none">
+            <FloorPlan plan={PLANS.resort} crop={{ y: 40, h: 250 }} />
+          </View>
+          <View style={styles.mapText}>
+            <AppText variant="overline" tint={theme.tint}>
+              Maps
+            </AppText>
+            <AppText variant="heading">Find your room</AppText>
+            <AppText variant="caption" color="textSecondary">
+              Floor plans for every CDC room, the exhibits and registration
+            </AppText>
+          </View>
+        </Card>
+
+        <Group>
+          <ListRow
+            icon="map"
+            iconColor={Palette.coral}
+            title="Mid-Pacific Conference Center"
+            subtitle="6th floor · Coral, South Pacific, Sea Pearl, Nautilus"
+            onPress={() => router.push({ pathname: '/maps', params: { plan: 'midpac' } })}
+          />
+          <ListRow
+            icon="map"
+            iconColor={Palette.coral}
+            title="Tapa Conference Center"
+            subtitle="Tapa Tower, 2nd floor · Tapa, Honolulu, ʻIolani"
+            onPress={() => router.push({ pathname: '/maps', params: { plan: 'tapa' } })}
+          />
+          <ListRow
+            icon="badge"
+            iconColor={Palette.hibiscus}
+            title="Exhibits & registration"
+            subtitle="Coral Lounge, Mid-Pacific 6th floor"
+            onPress={() => router.push({ pathname: '/maps', params: { plan: 'exhibits' } })}
+          />
+          <ListRow
+            icon="beach"
+            iconColor={Palette.lagoon}
+            title="Resort map"
+            subtitle="Towers, lawn, pools and the beach"
+            onPress={() => router.push({ pathname: '/maps', params: { plan: 'resort' } })}
+            last
+          />
+        </Group>
+
         {info.venue.image && (
           <View style={styles.venueCard}>
             <Image source={info.venue.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
@@ -69,6 +118,13 @@ export default function InfoScreen() {
             title="Social program"
             subtitle="Receptions, banquet, coffee breaks, outreach"
             onPress={() => router.push('/social')}
+          />
+          <ListRow
+            icon="mic"
+            iconColor={Palette.reef}
+            title="Special sessions"
+            subtitle="Sponsor sessions, NSF sessions, panels"
+            onPress={() => router.push({ pathname: '/social', params: { show: 'special' } })}
           />
           <ListRow
             icon="mic"
@@ -149,5 +205,7 @@ const styles = StyleSheet.create({
     boxShadow: '0 10px 26px rgba(6,42,51,0.18)',
   },
   venueShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(3,20,26,0.35)' },
+  mapCard: { padding: 0, overflow: 'hidden' },
+  mapText: { padding: Spacing.three, paddingTop: Spacing.two, gap: 2 },
   venueText: { padding: Spacing.three, gap: 2 },
 });

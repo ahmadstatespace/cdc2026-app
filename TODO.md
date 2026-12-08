@@ -24,7 +24,7 @@ Last updated December 8, 2026. The conference starts December 14.
 - **Program:** day picker, type filters, time slots that stay pinned while scrolling, and breaks shown in the timeline. The header shrinks on scroll, and there's an **At a glance** grid (rooms × time, with a "now" line and zoom).
 - **Search:** papers (titles and abstracts), people, sessions, topics and rooms. Accents don't matter, and you can browse people A–Z or by topic.
 - **My CDC:** your schedule by day with clash warnings, reminders 10 minutes before, "This is me" for your own talks, and **My notes** with "Share all".
-- **Info:** venue and live room schedules, Wi-Fi, social program, plenaries, eat and drink, explore Honolulu, travel tips, committees, sponsors, and About (sync status, preview mode, 24-hour time).
+- **Info & Maps:** redrawn floor plans (Mid-Pacific, Tapa, Kalia, the exhibits and registration in the Coral Lounge, and the whole resort). Tap a room to see what's on; every room page shows where it is. Also venue and live room schedules, Wi-Fi, social program, special sessions, plenaries, eat and drink, explore Honolulu, travel tips, committees, sponsors, and About (sync status, preview mode, 24-hour time).
 - **Session, paper, author, topic and room pages:**
   - Papers have an **arXiv PDF** chip, a "Read the paper" card, an in-app PDF reader, and private notes.
   - Authors show their photo, a credit line and an opt-out email link.
@@ -64,13 +64,14 @@ Last updated December 8, 2026. The conference starts December 14.
 - Live sync, the web version, and the info.json checks and automatic `updatedAt` (see Done above).
 - Over-the-air updates: EAS project `@ahmadtaha89/cdc2026`, `expo-updates`, and `production`/`preview` channels. After the first build, `npx eas-cli@latest update --channel production -m "what changed"` sends code and design fixes straight to installed apps.
 - Your homepage links to the app. Your own photo is added (306 photos in total).
+- Wi-Fi is live (CDC2026 / controls). The social program now matches the official page, and the 7 missing special sessions (MERL, RTX and MathWorks sponsor sessions, NSF CAREER, NSF EPCL, EBL III, Future of Control) appear in the Program tab.
+- Maps: the Info tab became **Info & Maps**, with floor plans for every CDC room. Needs build 3 (or an over-the-air update) to reach phones.
 
 ## Left before launch
 
-- [ ] Wi-Fi network and password in `info.json` at registration. Still empty. Edit it on GitHub from your phone; it's live within about a minute (see README).
 - [ ] One-line definitions of "HT Session" and "RI Session" in `info.json` → `sessionTypeNotes`. Still empty.
 - [ ] Local arrangements to re-check restaurant hours in early December. **Due now.**
-- [ ] Confirm room floor numbers on site (they came from earlier events' hotel maps).
+- [ ] Confirm room floor numbers on site (they came from earlier events' hotel maps), and check the redrawn maps against the real hallways.
 - [ ] Re-run `node scripts/match-arxiv.mjs --retry-misses` every few days to catch new preprints, then commit `assets/data/arxiv.json` (it publishes automatically).
 - [ ] If the organizers can share the official PDFs, swap the arXiv links for the proceedings versions.
 - [ ] Opt-out requests: add the person's author id to `photoOptOut` in `info.json`. Requests go to ahmad.taha@vanderbilt.edu.

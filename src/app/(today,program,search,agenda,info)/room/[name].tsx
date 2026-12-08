@@ -1,15 +1,17 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { FloorPlan, focusCrop } from '@/components/floor-plan';
 import { EventRow, SessionCard } from '@/components/program-items';
 import { Icon } from '@/components/ui/icon';
 import { Button, Card, Screen, SectionHeader } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
 import { Spacing } from '@/constants/theme';
-import { openMaps, openWeb } from '@/data/links';
+import { openMaps } from '@/data/links';
 import { sortSessions } from '@/data/sort';
 import { useData } from '@/data/store';
 import { roomBuilding } from '@/data/venue';
+import { PLANS, resolveLocation } from '@/data/venue-maps';
 import { formatDate, hstToEpoch } from '@/data/time';
 import { useNow } from '@/hooks/use-now';
 import { useTheme } from '@/hooks/use-theme';
@@ -17,11 +19,14 @@ import { useTheme } from '@/hooks/use-theme';
 export default function RoomScreen() {
   const { name } = useLocalSearchParams<{ name: string }>();
   const theme = useTheme();
+  const router = useRouter();
   const now = useNow();
   const { idx, info } = useData();
   const room = idx.rooms.find((r) => r.name === name);
   const sessions = sortSessions(idx, room?.sessions.map((s) => s.id) ?? []);
   const where = roomBuilding(info.venue.rooms, name);
+  const onMap = resolveLocation(name)[0];
+  const plan = onMap ? PLANS[onMap.plan] : null;
   const events = info.events.filter((e) => e.location.toLowerCase().includes(name.toLowerCase()));
 
   const current = sessions.find((s) => {
@@ -57,12 +62,27 @@ export default function RoomScreen() {
         )}
       </View>
 
+      {plan && onMap && (
+        <Card
+          onPress={() => router.push({ pathname: '/maps', params: { room: name } })}
+          accessibilityLabel={`Show ${name} on the map`}
+          style={styles.mapCard}>
+          <FloorPlan plan={plan} highlight={onMap.ids} crop={focusCrop(plan, onMap.ids)} />
+        </Card>
+      )}
+
       <View style={styles.actions}>
-        {info.venue.mapUrl ? (
-          <Button label="Hotel map" icon="map" onPress={() => openWeb(info.venue.mapUrl!)} style={{ flex: 1 }} />
-        ) : null}
+        {plan && (
+          <Button
+            label="Open map"
+            icon="map"
+            variant="filled"
+            onPress={() => router.push({ pathname: '/maps', params: { room: name } })}
+            style={{ flex: 1 }}
+          />
+        )}
         <Button
-          label="Directions to hotel"
+          label="Hotel directions"
           icon="walk"
           onPress={() => openMaps(info.venue.name, info.venue.lat, info.venue.lng)}
           style={{ flex: 1 }}
@@ -115,4 +135,5 @@ export default function RoomScreen() {
 const styles = StyleSheet.create({
   where: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
   actions: { flexDirection: 'row', gap: 8 },
+  mapCard: { padding: 8 },
 });

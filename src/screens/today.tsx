@@ -213,7 +213,7 @@ export default function TodayScreen() {
 
         <View style={styles.shortcuts}>
           <Shortcut icon="wifi" color={Palette.reef} label="Wi-Fi" onPress={openWifi} />
-          <Shortcut icon="building" color={Palette.lagoon} label="Rooms" onPress={() => router.push('/venue')} />
+          <Shortcut icon="map" color={Palette.lagoon} label="Maps" onPress={() => router.push('/maps')} />
           <Shortcut icon="food" color={Palette.coral} label="Eat" onPress={() => router.push('/eat')} />
           <Shortcut icon="party" color={Palette.hibiscus} label="Social" onPress={() => router.push('/social')} />
         </View>
