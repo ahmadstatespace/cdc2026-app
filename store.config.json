@@ -1,0 +1,41 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "copyright": "2026 Ahmad F. Taha",
+    "categories": ["REFERENCE", "EDUCATION"],
+    "advisory": {
+      "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+      "contests": "NONE",
+      "gamblingSimulated": "NONE",
+      "horrorOrFearThemes": "NONE",
+      "matureOrSuggestiveThemes": "NONE",
+      "medicalOrTreatmentInformation": "NONE",
+      "profanityOrCrudeHumor": "NONE",
+      "sexualContentGraphicAndNudity": "NONE",
+      "sexualContentOrNudity": "NONE",
+      "violenceCartoonOrFantasy": "NONE",
+      "violenceRealistic": "NONE",
+      "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+      "gambling": false,
+      "unrestrictedWebAccess": false,
+      "kidsAgeBand": null,
+      "ageRatingOverride": "NONE",
+      "koreaAgeRatingOverride": "NONE"
+    },
+    "info": {
+      "en-US": {
+        "title": "CDC 2026: Decision & Control",
+        "subtitle": "Unofficial conference program",
+        "promoText": "Your pocket guide to the Conference on Decision and Control in Honolulu, December 14–18, 2026. Star talks, build your week, and see what's on now.",
+        "description": "An independent companion app for the 65th IEEE Conference on Decision and Control (CDC 2026), December 14–18, 2026, at the Hilton Hawaiian Village in Honolulu.\n\nBROWSE THE WHOLE PROGRAM\n• Every session and paper, with abstracts, authors, topics and rooms\n• Fast search across titles, abstracts, people, sessions and topics\n• Day-by-day program with a room-by-time \"at a glance\" grid\n\nBUILD YOUR CONFERENCE\n• Star sessions and talks; see them in My CDC as a list or a week calendar\n• Clash warnings when two picks overlap in different rooms\n• Optional reminders 10 minutes before each pick\n• Private notes on papers, and \"This is me\" to pin your own talks\n\nKNOW WHAT'S ON NOW\n• Live sessions and what's up next, in Honolulu time\n• Announcements and program changes arrive automatically\n• Venue and rooms, Wi-Fi, social events, plenary speakers, food nearby and travel tips\n• Open arXiv versions of papers where available\n\nPRIVATE BY DESIGN\nNo account, no tracking, no ads. Your stars and notes stay on your phone. The program works offline.\n\nThis app is not affiliated with or endorsed by IEEE or the IEEE Control Systems Society. Program content comes from the public conference program; always check the official program for last-minute changes.",
+        "keywords": ["control", "conference", "decision", "program", "schedule", "Honolulu", "academic", "robotics", "optimization", "systems", "papers"],
+        "marketingUrl": "https://ahmadstatespace.github.io/cdc2026-app/",
+        "supportUrl": "https://ahmadstatespace.github.io/cdc2026-app/support.html",
+        "privacyPolicyUrl": "https://ahmadstatespace.github.io/cdc2026-app/privacy.html"
+      }
+    },
+    "release": {
+      "automaticRelease": true
+    }
+  }
+}
