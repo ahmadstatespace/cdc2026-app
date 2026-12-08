@@ -36,6 +36,7 @@ const ICONS = {
   mic: { ios: 'mic', android: 'mic', web: 'mic' },
   trophy: { ios: 'trophy', android: 'trophy', web: 'trophy' },
   bell: { ios: 'bell', android: 'notifications', web: 'notifications' },
+  speaker: { ios: 'speaker.wave.2', android: 'volume_up', web: 'volume_up' },
   refresh: { ios: 'arrow.clockwise', android: 'refresh', web: 'refresh' },
   copy: { ios: 'doc.on.doc', android: 'content_copy', web: 'content_copy' },
   phone: { ios: 'phone', android: 'call', web: 'call' },

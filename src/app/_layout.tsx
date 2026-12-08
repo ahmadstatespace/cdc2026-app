@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { LogBox, Platform, useColorScheme } from 'react-native';
 
 import AppTabs from '@/components/app-tabs';
+import { OpeningSound } from '@/components/opening-sound';
 import { ReminderSync } from '@/components/reminder-sync';
 import { SplashOverlay } from '@/components/splash-overlay';
 import { Colors } from '@/constants/theme';
@@ -58,6 +59,7 @@ export default function RootLayout() {
       <PrefsProvider>
         <DataProvider>
           <ReminderSync />
+          <OpeningSound />
           <AppTabs />
           <SplashOverlay />
         </DataProvider>

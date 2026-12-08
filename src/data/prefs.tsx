@@ -14,6 +14,8 @@ type Prefs = {
   demo: { target: number; setAt: number } | null;
   /** How My CDC shows your picks. */
   agendaView: 'list' | 'calendar';
+  /** Soft ukulele chime when the app starts (respects the silent switch). */
+  openingSound: boolean;
 };
 
 const DEFAULTS: Prefs = {
@@ -26,6 +28,7 @@ const DEFAULTS: Prefs = {
   notes: {},
   demo: null,
   agendaView: 'list',
+  openingSound: true,
 };
 
 const KEY = 'cdc2026.prefs.v1';

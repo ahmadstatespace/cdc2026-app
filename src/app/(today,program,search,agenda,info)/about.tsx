@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { Switch, View } from 'react-native';
+import { Platform, Switch, View } from 'react-native';
 
 import { Sun } from '@/components/hero';
 import { Button, Card, Group, haptic, ListRow, Screen, SectionHeader } from '@/components/ui/primitives';
@@ -68,8 +68,19 @@ export default function AboutScreen() {
           title="24-hour time"
           subtitle="All times are Honolulu time (HST)"
           trailing={<Switch value={prefs.use24h} onValueChange={(v) => prefs.update({ use24h: v })} trackColor={{ true: theme.tint }} />}
-          last
+          last={Platform.OS === 'web'}
         />
+        {Platform.OS !== 'web' && (
+          <ListRow
+            icon="speaker"
+            title="Opening sound"
+            subtitle="A soft ukulele chime when the app starts. Silent when your phone is on silent."
+            trailing={
+              <Switch value={prefs.openingSound} onValueChange={(v) => prefs.update({ openingSound: v })} trackColor={{ true: theme.tint }} />
+            }
+            last
+          />
+        )}
       </Group>
 
       <SectionHeader overline="For demos" title="Preview mode" />
