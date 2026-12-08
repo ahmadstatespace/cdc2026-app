@@ -19,9 +19,9 @@
     }
   ],
   "wifi": {
-    "network": null,
-    "password": null,
-    "note": "Conference Wi-Fi details will appear here at registration."
+    "network": "CDC2026",
+    "password": "controls",
+    "note": "Available in all CDC meeting rooms."
   },
   "venue": {
     "name": "Hilton Hawaiian Village Waikiki Beach Resort",
