@@ -45,14 +45,26 @@
           "color": "#12A19C"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-image",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
     },
     "extra": {
-      "dataUrl": "https://ahmadstatespace.github.io/cdc2026-app/data"
+      "dataUrl": "https://ahmadstatespace.github.io/cdc2026-app/data",
+      "eas": {
+        "projectId": "412ae729-1946-490d-884f-1969abfe57b1"
+      }
+    },
+    "owner": "ahmadtaha89",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/412ae729-1946-490d-884f-1969abfe57b1"
     }
   }
 }
