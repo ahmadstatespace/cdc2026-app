@@ -12,7 +12,7 @@ Last updated December 8, 2026. The conference starts December 14.
 - `assets/data/info.json` is the organizer-editable content: announcements, Wi-Fi, social events, plenaries, committees, sponsors, rooms, travel tips and photo opt-outs.
 - arXiv: **683 of 1,673 papers** are matched to preprints (`scripts/match-arxiv.mjs`). A match needs a near-identical title plus a shared author surname.
 - Faculty photos: **306** so far (198 added December 8), each from an official institutional profile that matches the person's name and affiliation, and each reviewed by eye. Sources are in `assets/data/photo-sources.json`.
-- **iOS polish:** long-press previews with menus (star, go to room or session, share, "This is me"), a zoom from session card to session page (iOS 18+), and Liquid Glass pills, chips and buttons (iOS 26). Android and web keep plain taps and the current styling. It still needs testing on an iPhone (Next, step 2).
+- **iOS polish:** long-press previews with menus (star, go to room or session, share, "This is me"), a zoom from session card to session page (iOS 18+), and Liquid Glass pills, chips and buttons (iOS 26). Android and web keep plain taps and the current styling. It still needs testing on an iPhone (Still to do, step 4).
 - 38 verified places to eat and drink, plus building and floor info for the rooms.
 
 **App screens (iPhone first, Expo SDK 57)**
