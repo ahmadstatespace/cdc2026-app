@@ -1,0 +1,67 @@
+# Keeps the app's live data current.
+# Every 30 minutes (and whenever info.json changes) this re-scrapes the PaperPlaza
+# program, commits the snapshot if anything changed, and publishes
+# program.json + info.json to GitHub Pages, which the app polls.
+name: Sync program data
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['assets/data/info.json', 'scripts/scrape-program.mjs']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-program
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The scraper only needs cheerio, so skip installing the whole app.
+      - name: Scrape PaperPlaza
+        run: |
+          mkdir -p "$RUNNER_TEMP/scraper" && cd "$RUNNER_TEMP/scraper"
+          npm init -y > /dev/null
+          npm install --silent cheerio@1.2.0
+          cp "$GITHUB_WORKSPACE/scripts/scrape-program.mjs" .
+          node scrape-program.mjs --out "$GITHUB_WORKSPACE/assets/data/program.json"
+
+      - name: Commit snapshot if the program changed
+        run: |
+          if ! git diff --quiet assets/data/program.json; then
+            git config user.name "cdc2026-sync"
+            git config user.email "actions@users.noreply.github.com"
+            git add assets/data/program.json
+            git commit -m "Sync program from PaperPlaza"
+            git push
+          fi
+
+      - name: Prepare site
+        run: |
+          mkdir -p site
+          cp assets/data/program.json assets/data/info.json site/
+          echo "CDC 2026 app data" > site/index.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
