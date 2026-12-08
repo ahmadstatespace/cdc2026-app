@@ -12,6 +12,8 @@ type Prefs = {
   notes: Record<string, { text: string; updatedAt: number }>;
   /** Preview mode: pretend "now" is a moment during the conference (epoch ms). */
   demo: { target: number; setAt: number } | null;
+  /** How My CDC shows your picks. */
+  agendaView: 'list' | 'calendar';
 };
 
 const DEFAULTS: Prefs = {
@@ -23,6 +25,7 @@ const DEFAULTS: Prefs = {
   recentSearches: [],
   notes: {},
   demo: null,
+  agendaView: 'list',
 };
 
 const KEY = 'cdc2026.prefs.v1';

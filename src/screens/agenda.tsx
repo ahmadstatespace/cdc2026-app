@@ -3,24 +3,23 @@ import { useMemo } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { Hero } from '@/components/hero';
+import { MyCalendar, type AgendaItem } from '@/components/my-calendar';
 import { NotesSection } from '@/components/paper-extras';
 import { PaperRow, SessionCard } from '@/components/program-items';
 import { Icon } from '@/components/ui/icon';
-import { Button, Card, Divider, EmptyState, Group, haptic, ListRow, SectionHeader, Stagger } from '@/components/ui/primitives';
+import { Button, Card, Divider, EmptyState, Group, haptic, ListRow, Pill, SectionHeader, Stagger } from '@/components/ui/primitives';
 import { AppText } from '@/components/ui/text';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { usePrefs } from '@/data/prefs';
 import { sortPapers, sortSessions } from '@/data/sort';
 import { useData } from '@/data/store';
 import { formatDate, formatTime, hstToEpoch, minutesOf } from '@/data/time';
-import type { DayId, Paper, Session } from '@/data/types';
+import type { DayId } from '@/data/types';
 import { useNow } from '@/hooks/use-now';
 import { TAB_HREF } from '@/components/tab-context';
 import { useTheme } from '@/hooks/use-theme';
 
-type Item =
-  | { kind: 'session'; id: string; day: DayId; start: string; end: string; room: string; session: Session }
-  | { kind: 'paper'; id: string; day: DayId; start: string; end: string; room: string; paper: Paper; sessionId: string };
+type Item = AgendaItem;
 
 export default function AgendaScreen() {
   const theme = useTheme();
@@ -168,41 +167,56 @@ export default function AgendaScreen() {
             <Button label="Browse the program" icon="calendar" variant="filled" onPress={() => router.navigate(TAB_HREF.program)} />
           </EmptyState>
         ) : (
-          byDay.map(([dayId, list]) => {
-            const day = idx.dayById.get(dayId)!;
-            return (
-              <View key={dayId} style={{ gap: 10 }}>
-                <SectionHeader overline={`${list.length} pick${list.length === 1 ? '' : 's'}`} title={formatDate(day.date, { weekday: true })} />
-                {list.map((it) => (
-                  <View key={`${it.kind}-${it.id}`} style={styles.item}>
-                    <View style={styles.timeCol}>
-                      <AppText variant="label" style={{ fontVariant: ['tabular-nums'] }}>
-                        {formatTime(it.start, prefs.use24h)}
-                      </AppText>
-                      <View style={[styles.timeLine, { backgroundColor: theme.border }]} />
-                    </View>
-                    <View style={{ flex: 1, gap: 6 }}>
-                      {it.kind === 'session' ? (
-                        <SessionCard session={it.session} now={now} compact />
-                      ) : (
-                        <Group>
-                          <PaperRow paper={it.paper} now={now} />
-                        </Group>
-                      )}
-                      {conflicts.has(it.id) && (
-                        <View style={styles.conflict}>
-                          <Icon name="warning" size={13} color={theme.accent} />
-                          <AppText variant="caption" tint={theme.accent}>
-                            Overlaps with another pick in {conflicts.get(it.id)}
+          <>
+            <View style={styles.viewToggle}>
+              <Pill label="List" icon="list" selected={prefs.agendaView !== 'calendar'} onPress={() => prefs.update({ agendaView: 'list' })} />
+              <Pill
+                label="Calendar"
+                icon="calendar"
+                selected={prefs.agendaView === 'calendar'}
+                onPress={() => prefs.update({ agendaView: 'calendar' })}
+              />
+            </View>
+            {prefs.agendaView === 'calendar' ? (
+              <MyCalendar items={items} conflicts={conflicts} now={now} />
+            ) : (
+              byDay.map(([dayId, list]) => {
+                const day = idx.dayById.get(dayId)!;
+                return (
+                  <View key={dayId} style={{ gap: 10 }}>
+                    <SectionHeader overline={`${list.length} pick${list.length === 1 ? '' : 's'}`} title={formatDate(day.date, { weekday: true })} />
+                    {list.map((it) => (
+                      <View key={`${it.kind}-${it.id}`} style={styles.item}>
+                        <View style={styles.timeCol}>
+                          <AppText variant="label" style={{ fontVariant: ['tabular-nums'] }}>
+                            {formatTime(it.start, prefs.use24h)}
                           </AppText>
+                          <View style={[styles.timeLine, { backgroundColor: theme.border }]} />
                         </View>
-                      )}
-                    </View>
+                        <View style={{ flex: 1, gap: 6 }}>
+                          {it.kind === 'session' ? (
+                            <SessionCard session={it.session} now={now} compact />
+                          ) : (
+                            <Group>
+                              <PaperRow paper={it.paper} now={now} />
+                            </Group>
+                          )}
+                          {conflicts.has(it.id) && (
+                            <View style={styles.conflict}>
+                              <Icon name="warning" size={13} color={theme.accent} />
+                              <AppText variant="caption" tint={theme.accent}>
+                                Overlaps with another pick in {conflicts.get(it.id)}
+                              </AppText>
+                            </View>
+                          )}
+                        </View>
+                      </View>
+                    ))}
                   </View>
-                ))}
-              </View>
-            );
-          })
+                );
+              })
+            )}
+          </>
         )}
       </Stagger>
     </ScrollView>
@@ -218,6 +232,7 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
   },
   meCard: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  viewToggle: { flexDirection: 'row', gap: 8 },
   item: { flexDirection: 'row', gap: 10 },
   timeCol: { minWidth: 48, alignItems: 'flex-start', paddingTop: 14, gap: 6 },
   timeLine: { width: StyleSheet.hairlineWidth * 2, flex: 1, marginLeft: 10, borderRadius: 1 },
