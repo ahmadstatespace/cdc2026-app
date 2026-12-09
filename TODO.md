@@ -39,10 +39,8 @@ Last updated December 8, 2026. The conference starts December 14.
 ## Still to do
 
 ### You
-1. **Wait for App Review.** Build 3 (version 1.0.0, iPhone-only, with the maps) was submitted on December 8. Apple usually answers within 48 hours by email; it releases automatically once approved. If Apple asks questions, they appear in App Store Connect → App Review.
-2. **Try build 3 from TestFlight** on your iPhone (maps, Info & Maps tab, special sessions). Expo Go is no longer needed.
-3. **Optional, for friends before approval:** in App Store Connect → TestFlight, create an external group, turn on its **public link** and submit build 3 for Beta App Review.
-4. **Test the native polish** on the TestFlight app:
+1. ~~Wait for App Review~~ **Live on the App Store since December 9:** https://apps.apple.com/us/app/cdc-2026-in-honolulu/id6844422347. Share that link (or search "CDC 2026 in Honolulu" in the App Store).
+2. **Test the native polish** on the App Store app:
    - Long-press a session card: a preview with Add to My CDC, Go to room and Share. Long-press paper and people rows too.
    - Tap a session card on iOS 18+: it should zoom into the session header. If the top bar glitches, set `ZOOM` to `false` in `src/components/peek-link.tsx` and send an over-the-air update.
    - On iOS 26: glass pills and chips on Program, Search, Eat & drink, At a glance, Today and session pages. Check light and dark mode, and maximum Larger Text.

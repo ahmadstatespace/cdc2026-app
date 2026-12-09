@@ -3,14 +3,15 @@
 An independent iPhone and web app (Android later) for the 65th IEEE Conference on Decision and Control,
 December 14–18, 2026, Hilton Hawaiian Village, Honolulu. It is not affiliated with or endorsed by IEEE or the IEEE Control Systems Society.
 
-Web version: https://ahmadstatespace.github.io/cdc2026-app/
+- **iPhone app (App Store):** https://apps.apple.com/us/app/cdc-2026-in-honolulu/id6844422347
+- **Web version (any phone or laptop):** https://ahmadstatespace.github.io/cdc2026-app/
 
 It covers the full technical program from PaperPlaza: 285 sessions, about 1,670 papers with abstracts, 3,500+ people and 165 topics. Attendees can search all of it and build a personal schedule with reminders. The app also carries live "happening now" views, redrawn floor plans of every conference room, and the conference information: Wi-Fi, the social program and special sessions, plenaries, food and drink nearby, travel tips, committees and sponsors.
 
-## Where things stand (December 8, 2026)
+## Where things stand (December 9, 2026)
 
-- **App Store:** version 1.0.0, build 3 (iPhone-only, with the maps) was submitted to App Review on December 8. It is released automatically once Apple approves it. App Store Connect app ID: `6844422347`.
-- **TestFlight:** build 3 is installable from the TestFlight app. Expo Go is no longer needed.
+- **App Store:** live since December 9 as **CDC 2026 in Honolulu**, version 1.0.0 (build 3, iPhone-only, with the maps): https://apps.apple.com/us/app/cdc-2026-in-honolulu/id6844422347. App Store Connect app ID: `6844422347`.
+- **TestFlight:** no longer needed for sharing; send people the App Store link. Expo Go is only for previewing unreleased code.
 - **Web version:** always matches the latest code on `main`.
 - **Live data:** Wi-Fi (CDC2026 / controls), the social program and all 10 special sessions are published.
 - **Open items:** see [TODO.md](TODO.md).
