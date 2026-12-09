@@ -44,7 +44,8 @@ export default function PdfScreen() {
     />
   );
 
-  if (Platform.OS === 'web') {
+  // Only iOS web views can display PDFs; elsewhere hand off to the browser's PDF viewer.
+  if (Platform.OS !== 'ios') {
     return (
       <View style={{ flex: 1, backgroundColor: theme.background }}>
         {header}

@@ -1,17 +1,20 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { DynamicColorIOS } from 'react-native';
+import { DynamicColorIOS, Platform } from 'react-native';
 
 import { Colors } from '@/constants/theme';
 import { usePrefs } from '@/data/prefs';
+import { useTheme } from '@/hooks/use-theme';
 
-const tint = DynamicColorIOS({ light: Colors.light.tint, dark: Colors.dark.tint });
+// DynamicColorIOS throws on Android, so Android takes the tint from the current theme instead.
+const iosTint = Platform.OS === 'ios' ? DynamicColorIOS({ light: Colors.light.tint, dark: Colors.dark.tint }) : undefined;
 
 export default function AppTabs() {
+  const theme = useTheme();
   const { starredSessions, starredPapers } = usePrefs();
   const starredCount = starredSessions.length + starredPapers.length;
 
   return (
-    <NativeTabs tintColor={tint} minimizeBehavior="onScrollDown">
+    <NativeTabs tintColor={iosTint ?? theme.tint} minimizeBehavior="onScrollDown">
       <NativeTabs.Trigger name="(today)">
         <NativeTabs.Trigger.Label>Today</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'sun.horizon', selected: 'sun.horizon.fill' }} md="wb_twilight" />
