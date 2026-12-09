@@ -49,6 +49,9 @@ jobs:
             fs.writeFileSync("app.json", JSON.stringify(a, null, 2));
           '
           npx expo export --platform web --output-dir dist
+          # Safari on iPhone shows Apple's "Open / Get the app" banner for the App Store version.
+          sed -i 's#<head>#<head><meta name="apple-itunes-app" content="app-id=6844422347">#' dist/index.html
+          grep -q apple-itunes-app dist/index.html
           cp dist/index.html dist/404.html # deep links like /cdc2026-app/session/tuaht1
 
       - name: Publish to gh-pages
