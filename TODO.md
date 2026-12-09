@@ -68,7 +68,7 @@ Last updated December 8, 2026. The conference starts December 14.
 - [ ] Re-run `node scripts/match-arxiv.mjs --retry-misses` every few days to catch new preprints, then commit `assets/data/arxiv.json` (it publishes automatically).
 - [ ] If the organizers can share the official PDFs, swap the arXiv links for the proceedings versions.
 - [ ] Opt-out requests: add the person's author id to `photoOptOut` in `info.json`. Requests go to ahmad.taha@vanderbilt.edu.
-- [ ] Android version, after you approve the iPhone app. It's the same codebase and mostly needs testing and store setup.
+- [ ] Android: an APK for friends is on GitHub (https://github.com/ahmadstatespace/cdc2026-app/releases/tag/android-1.0.0), untested on a real Android phone yet. Google Play later: a new personal Play account needs a 14-day closed test with 12 testers first.
 
 ## What reaches phones without an app update
 

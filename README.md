@@ -5,6 +5,7 @@ December 14–18, 2026, Hilton Hawaiian Village, Honolulu. It is not affiliated 
 
 - **iPhone app (App Store):** https://apps.apple.com/us/app/cdc-2026-in-honolulu/id6844422347
 - **Web version (any phone or laptop):** https://ahmadstatespace.github.io/cdc2026-app/
+- **Android (install file, for friends; not on Google Play):** https://github.com/ahmadstatespace/cdc2026-app/releases/tag/android-1.0.0 (built with `npx eas-cli@latest build --platform android --profile apk`)
 
 It covers the full technical program from PaperPlaza: 285 sessions, about 1,670 papers with abstracts, 3,500+ people and 165 topics. Attendees can search all of it and build a personal schedule with reminders. The app also carries live "happening now" views, redrawn floor plans of every conference room, and the conference information: Wi-Fi, the social program and special sessions, plenaries, food and drink nearby, travel tips, committees and sponsors.
 
