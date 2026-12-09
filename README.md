@@ -12,6 +12,7 @@ It covers the full technical program from PaperPlaza: 285 sessions, about 1,670 
 ## Where things stand (December 9, 2026)
 
 - **App Store:** live since December 9 as **CDC 2026 in Honolulu**, version 1.0.0 (build 3, iPhone-only, with the maps): https://apps.apple.com/us/app/cdc-2026-in-honolulu/id6844422347. App Store Connect app ID: `6844422347`.
+- **Version 1.0.1** (new logo: "CDC 2026" over the sunset, with the ocean drawn as a step response) was built on December 9 and goes to App Review once submitted in App Store Connect. The logo source is `../logo-options/make.mjs`; the final 1024 px files are in `../logo-options/official/`.
 - **TestFlight:** no longer needed for sharing; send people the App Store link. Expo Go is only for previewing unreleased code.
 - **Web version:** always matches the latest code on `main`.
 - **Live data:** Wi-Fi (CDC2026 / controls), the social program and all 10 special sessions are published.

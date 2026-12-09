@@ -48,7 +48,7 @@ Last updated December 8, 2026. The conference starts December 14.
 
 ### Claude
 5. ~~Finish the arXiv re-check~~ **Done December 8:** 53 new preprints, 736 papers linked, published.
-6. **Make sure the automatic 15-minute PaperPlaza checks start.** GitHub hadn't started the schedule on the new repo yet as of December 8 (manual runs work). Your own `info.json` edits don't depend on it.
+6. ~~Automatic PaperPlaza checks~~ **Running since December 8**, though GitHub runs them every few hours rather than every 15 minutes. For an urgent program change, run the "Publish live data" workflow by hand on GitHub (Actions tab → Run workflow).
 7. **Continue the faculty photos** when you say "continue photos". 123 of 355 chairs and organizers still have no photo. The next round's lists are in `../photo-work/` (next to this folder, not in the repo): `round1-status.json` (178 people never searched, 105 skipped with reasons), `cands.json` (remaining candidates in priority order), `results-merged.json` and `BRIEF.md`.
    - **Blocked automated access** (may work from a browser): umich (Seiler, Bloch, Oymak, Kolmanovsky, Tzoumas, Mathieu), JHU (Maheshwari, Drgona, Fazlyab), Monash (Molloy, Ratnam), UVA (Zongli Lin, Bezzo), Buffalo, Polytechnique Montréal, PPPL, NUS, Columbia, LAAS.
    - **Worth a look:** Wei Xiao (NTU; a common name, and his research area isn't confirmed on the page). Casual or low-resolution sources: Valcher, Weiwei Hu, Ushirobira, Laurenti, Jungers (black and white).
